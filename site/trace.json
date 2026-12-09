@@ -1,0 +1,3569 @@
+{
+  "meta": {
+    "title": "AgentMesh Memory \u2014 Relate hackathon demo",
+    "generated_at": "2026-12-09T07:20:14.459376+00:00",
+    "store": "data/demo.rl",
+    "embedder": "local-hashing-384"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "title": "Seed Apollo launch scenario",
+      "tool": "seed",
+      "input": {
+        "store": "data/demo.rl",
+        "agents": [
+          "researcher",
+          "planner",
+          "coder",
+          "reviewer",
+          "ops"
+        ]
+      },
+      "output": {
+        "memories": 12,
+        "memory_ids": {
+          "freeze_researcher": "806cfe42b523435980283312a8028543",
+          "freeze_planner": "e401025c86894ab1a1d650393758cf7b",
+          "freeze_reviewer_support": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+          "api_coder_old": "d7d932eaaf4e418081a9bd9933008981",
+          "api_coder_new": "fe9e4fb723574e81925af8dd7708919f",
+          "pricing": "7180497e8a0245a0a7a7a82b2e8ca71a",
+          "payments_owner": "75b7702cf90f4b5ebc25dae7094fb434",
+          "postgres_decision": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+          "standup_pref": "f884510fe322427889a10023fdae94bb",
+          "beta_event": "b329f135f09e457a9b98896846162c7e",
+          "launch_event": "419a7e26d8a64bd98000955180dbd7e0",
+          "docs_owner": "8789fcbf7d4c48d4835352986310f4b2"
+        }
+      }
+    },
+    {
+      "step": 2,
+      "title": "Hybrid recall surfaces both disputed answers",
+      "tool": "recall",
+      "input": {
+        "query": "When is the Apollo launch freeze and which API version should I use?",
+        "agent_id": "ops",
+        "top_k": 8
+      },
+      "output": {
+        "query": "When is the Apollo launch freeze and which API version should I use?",
+        "count": 8,
+        "results": [
+          {
+            "id": "806cfe42b523435980283312a8028543",
+            "text": "Apollo launch freeze is December 20, 2026",
+            "kind": "fact",
+            "subject": "apollo",
+            "predicate": "launch_freeze",
+            "value": "2026-12-20",
+            "confidence": 0.9,
+            "status": "disputed",
+            "created_at": "2026-12-09T07:19:59.344717+00:00",
+            "valid_from": "2026-12-09T07:19:59.344717+00:00",
+            "source_trust": 0.9,
+            "fused_score": 0.05,
+            "scores": {
+              "vector": 0.016667,
+              "graph": 0.016667,
+              "keyword": 0.016667,
+              "vector_similarity": 0.7097
+            },
+            "agent": {
+              "id": "researcher",
+              "name": "researcher"
+            },
+            "session_id": "sess_researcher_1",
+            "source": {
+              "kind": "document",
+              "ref": "launch-plan-v3.md",
+              "trust": 0.9
+            },
+            "disputed": true,
+            "contradicts": [
+              "e401025c86894ab1a1d650393758cf7b"
+            ],
+            "supports": [
+              "c8ad5ad378a44b62aa97d78c2d6ddc0e"
+            ],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "e401025c86894ab1a1d650393758cf7b",
+            "text": "Apollo launch freeze is December 18, 2026",
+            "kind": "fact",
+            "subject": "apollo",
+            "predicate": "launch_freeze",
+            "value": "2026-12-18",
+            "confidence": 0.7,
+            "status": "disputed",
+            "created_at": "2026-12-09T07:20:00.198613+00:00",
+            "valid_from": "2026-12-09T07:20:00.198613+00:00",
+            "source_trust": 0.6,
+            "fused_score": 0.04866,
+            "scores": {
+              "vector": 0.016393,
+              "graph": 0.015873,
+              "keyword": 0.016393,
+              "vector_similarity": 0.7097
+            },
+            "agent": {
+              "id": "planner",
+              "name": "planner"
+            },
+            "session_id": "sess_planner_1",
+            "source": {
+              "kind": "user_message",
+              "ref": "slack:#launch-planning",
+              "trust": 0.6
+            },
+            "disputed": true,
+            "contradicts": [
+              "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+              "806cfe42b523435980283312a8028543"
+            ],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+            "text": "Launch plan v3 confirms Apollo launch freeze is December 20, 2026",
+            "kind": "observation",
+            "subject": "apollo",
+            "predicate": "launch_freeze",
+            "value": "2026-12-20",
+            "confidence": 0.9,
+            "status": "disputed",
+            "created_at": "2026-12-09T07:20:02.132700+00:00",
+            "valid_from": "2026-12-09T07:20:02.132700+00:00",
+            "source_trust": 0.95,
+            "fused_score": 0.048652,
+            "scores": {
+              "vector": 0.016129,
+              "graph": 0.016393,
+              "keyword": 0.016129,
+              "vector_similarity": 0.6889
+            },
+            "agent": {
+              "id": "reviewer",
+              "name": "reviewer"
+            },
+            "session_id": "sess_reviewer_1",
+            "source": {
+              "kind": "tool_call",
+              "ref": "tool_call:9f7bf0c84c3b47b9ac17912d577f6ce8",
+              "trust": 0.95
+            },
+            "disputed": true,
+            "contradicts": [
+              "e401025c86894ab1a1d650393758cf7b"
+            ],
+            "supports": [
+              "806cfe42b523435980283312a8028543"
+            ],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "d7d932eaaf4e418081a9bd9933008981",
+            "text": "Apollo API base URL is https://api.apollo.dev/v1",
+            "kind": "fact",
+            "subject": "apollo",
+            "predicate": "api_base_url",
+            "value": "https://api.apollo.dev/v1",
+            "confidence": 0.6,
+            "status": "disputed",
+            "created_at": "2026-12-09T07:20:04.119126+00:00",
+            "valid_from": "2026-12-09T07:20:04.119126+00:00",
+            "source_trust": 0.5,
+            "fused_score": 0.047875,
+            "scores": {
+              "vector": 0.015873,
+              "graph": 0.016129,
+              "keyword": 0.015873,
+              "vector_similarity": 0.6776
+            },
+            "agent": {
+              "id": "coder",
+              "name": "coder"
+            },
+            "session_id": "sess_coder_old",
+            "source": {
+              "kind": "agent_assertion",
+              "ref": "memory:coder-early",
+              "trust": 0.5
+            },
+            "disputed": true,
+            "contradicts": [
+              "fe9e4fb723574e81925af8dd7708919f"
+            ],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "fe9e4fb723574e81925af8dd7708919f",
+            "text": "Apollo API base URL is https://api.apollo.dev/v2",
+            "kind": "observation",
+            "subject": "apollo",
+            "predicate": "api_base_url",
+            "value": "https://api.apollo.dev/v2",
+            "confidence": 0.9,
+            "status": "disputed",
+            "created_at": "2026-12-09T07:20:05.428672+00:00",
+            "valid_from": "2026-12-09T07:20:05.428672+00:00",
+            "source_trust": 0.95,
+            "fused_score": 0.046875,
+            "scores": {
+              "vector": 0.015625,
+              "graph": 0.015625,
+              "keyword": 0.015625,
+              "vector_similarity": 0.6776
+            },
+            "agent": {
+              "id": "coder",
+              "name": "coder"
+            },
+            "session_id": "sess_coder_new",
+            "source": {
+              "kind": "tool_call",
+              "ref": "tool_call:f67412d9b6214bf795eaae860edbfda1",
+              "trust": 0.95
+            },
+            "disputed": true,
+            "contradicts": [
+              "d7d932eaaf4e418081a9bd9933008981"
+            ],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "419a7e26d8a64bd98000955180dbd7e0",
+            "text": "Apollo public launch is scheduled for January 15, 2027",
+            "kind": "event",
+            "subject": "apollo",
+            "predicate": "public_launch",
+            "value": "2027-01-15",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:10.437611+00:00",
+            "valid_from": "2026-12-09T07:20:10.437611+00:00",
+            "source_trust": 0.9,
+            "fused_score": 0.046154,
+            "scores": {
+              "vector": 0.015385,
+              "graph": 0.015385,
+              "keyword": 0.015385,
+              "vector_similarity": 0.6387
+            },
+            "agent": {
+              "id": "planner",
+              "name": "planner"
+            },
+            "session_id": "sess_planner_1",
+            "source": {
+              "kind": "document",
+              "ref": "launch-plan-v3.md",
+              "trust": 0.9
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "7180497e8a0245a0a7a7a82b2e8ca71a",
+            "text": "Apollo pricing has three tiers: Starter, Team, and Enterprise",
+            "kind": "fact",
+            "subject": "apollo",
+            "predicate": "pricing_tiers",
+            "value": "Starter,Team,Enterprise",
+            "confidence": 0.85,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:06.515706+00:00",
+            "valid_from": "2026-12-09T07:20:06.515706+00:00",
+            "source_trust": 0.85,
+            "fused_score": 0.045228,
+            "scores": {
+              "vector": 0.014925,
+              "graph": 0.015152,
+              "keyword": 0.015152,
+              "vector_similarity": 0.5925
+            },
+            "agent": {
+              "id": "planner",
+              "name": "planner"
+            },
+            "session_id": "sess_planner_1",
+            "source": {
+              "kind": "document",
+              "ref": "pricing-sheet.md",
+              "trust": 0.85
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "75b7702cf90f4b5ebc25dae7094fb434",
+            "text": "Alice owns the payments module for Apollo",
+            "kind": "fact",
+            "subject": "payments",
+            "predicate": "owner",
+            "value": "Alice",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:07.180370+00:00",
+            "valid_from": "2026-12-09T07:20:07.180370+00:00",
+            "source_trust": 0.8,
+            "fused_score": 0.044343,
+            "scores": {
+              "vector": 0.014493,
+              "graph": 0.014925,
+              "keyword": 0.014925,
+              "vector_similarity": 0.5524
+            },
+            "agent": {
+              "id": "researcher",
+              "name": "researcher"
+            },
+            "session_id": "sess_researcher_1",
+            "source": {
+              "kind": "document",
+              "ref": "team-roster.md",
+              "trust": 0.8
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Alice",
+              "Payments",
+              "Apollo"
+            ]
+          }
+        ],
+        "embedder": "local-hashing-384"
+      }
+    },
+    {
+      "step": 3,
+      "title": "Audit finds contradiction issues",
+      "tool": "audit_conflicts",
+      "input": {},
+      "output": {
+        "issues": [
+          {
+            "type": "contradiction",
+            "severity": "high",
+            "subject": "apollo",
+            "predicate": "launch_freeze",
+            "values": {
+              "2026-12-20": [
+                "806cfe42b523435980283312a8028543",
+                "c8ad5ad378a44b62aa97d78c2d6ddc0e"
+              ],
+              "2026-12-18": [
+                "e401025c86894ab1a1d650393758cf7b"
+              ]
+            },
+            "evidence_ids": [
+              "806cfe42b523435980283312a8028543",
+              "e401025c86894ab1a1d650393758cf7b",
+              "c8ad5ad378a44b62aa97d78c2d6ddc0e"
+            ],
+            "suggested_action": "propose_repair + apply_repair to supersede the weaker claim"
+          },
+          {
+            "type": "contradiction",
+            "severity": "high",
+            "subject": "apollo",
+            "predicate": "api_base_url",
+            "values": {
+              "https://api.apollo.dev/v1": [
+                "d7d932eaaf4e418081a9bd9933008981"
+              ],
+              "https://api.apollo.dev/v2": [
+                "fe9e4fb723574e81925af8dd7708919f"
+              ]
+            },
+            "evidence_ids": [
+              "d7d932eaaf4e418081a9bd9933008981",
+              "fe9e4fb723574e81925af8dd7708919f"
+            ],
+            "suggested_action": "propose_repair + apply_repair to supersede the weaker claim"
+          }
+        ],
+        "count": 2,
+        "pairs_checked": 3,
+        "audited_at": "2026-12-09T07:20:12.677670+00:00"
+      }
+    },
+    {
+      "step": 4,
+      "title": "Propose repair: launch freeze conflict",
+      "tool": "propose_repair",
+      "input": {
+        "memory_id_a": "806cfe42b523435980283312a8028543",
+        "memory_id_b": "e401025c86894ab1a1d650393758cf7b"
+      },
+      "output": {
+        "winner_id": "806cfe42b523435980283312a8028543",
+        "loser_id": "e401025c86894ab1a1d650393758cf7b",
+        "winner": {
+          "id": "806cfe42b523435980283312a8028543",
+          "score": 0.87,
+          "components": {
+            "source_trust": {
+              "weight": 0.45,
+              "value": 0.9,
+              "contribution": 0.405
+            },
+            "confidence": {
+              "weight": 0.25,
+              "value": 0.9,
+              "contribution": 0.225
+            },
+            "recency": {
+              "weight": 0.2,
+              "value": 0.999999,
+              "age_days": 0.0,
+              "contribution": 0.2
+            },
+            "support": {
+              "weight": 0.1,
+              "value": 0.4,
+              "supports": 2,
+              "contribution": 0.04
+            }
+          }
+        },
+        "loser": {
+          "id": "e401025c86894ab1a1d650393758cf7b",
+          "score": 0.645,
+          "components": {
+            "source_trust": {
+              "weight": 0.45,
+              "value": 0.6,
+              "contribution": 0.27
+            },
+            "confidence": {
+              "weight": 0.25,
+              "value": 0.7,
+              "contribution": 0.175
+            },
+            "recency": {
+              "weight": 0.2,
+              "value": 0.999999,
+              "age_days": 0.0,
+              "contribution": 0.2
+            },
+            "support": {
+              "weight": 0.1,
+              "value": 0.0,
+              "supports": 0,
+              "contribution": 0.0
+            }
+          }
+        },
+        "rationale": "806cfe42b523435980283312a8028543 wins (score 0.87) over e401025c86894ab1a1d650393758cf7b (score 0.645): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.",
+        "action": "supersede"
+      }
+    },
+    {
+      "step": 4,
+      "title": "Apply repair: launch freeze conflict",
+      "tool": "apply_repair",
+      "input": {
+        "memory_id_a": "806cfe42b523435980283312a8028543",
+        "memory_id_b": "e401025c86894ab1a1d650393758cf7b",
+        "actor_agent_id": "reviewer"
+      },
+      "output": {
+        "repair": {
+          "action": "supersede",
+          "actor_agent_id": "reviewer",
+          "created_at": "2026-12-09T07:20:12.924267+00:00",
+          "id": "595959fa4e124ff7b464dcabd82408f1",
+          "loser_id": "e401025c86894ab1a1d650393758cf7b",
+          "rationale": "806cfe42b523435980283312a8028543 wins (score 0.87) over e401025c86894ab1a1d650393758cf7b (score 0.645): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.",
+          "scores_json": "{\"winner\": {\"id\": \"806cfe42b523435980283312a8028543\", \"score\": 0.87, \"components\": {\"source_trust\": {\"weight\": 0.45, \"value\": 0.9, \"contribution\": 0.405}, \"confidence\": {\"weight\": 0.25, \"value\": 0.9, \"contribution\": 0.225}, \"recency\": {\"weight\": 0.2, \"value\": 0.999999, \"age_days\": 0.0, \"contribution\": 0.2}, \"support\": {\"weight\": 0.1, \"value\": 0.4, \"supports\": 2, \"contribution\": 0.04}}}, \"loser\": {\"id\": \"e401025c86894ab1a1d650393758cf7b\", \"score\": 0.645, \"components\": {\"source_trust\": {\"weight\": 0.45, \"value\": 0.6, \"contribution\": 0.27}, \"confidence\": {\"weight\": 0.25, \"value\": 0.7, \"contribution\": 0.175}, \"recency\": {\"weight\": 0.2, \"value\": 0.999999, \"age_days\": 0.0, \"contribution\": 0.2}, \"support\": {\"weight\": 0.1, \"value\": 0.0, \"supports\": 0, \"contribution\": 0.0}}}}",
+          "winner_id": "806cfe42b523435980283312a8028543"
+        },
+        "proposal": {
+          "winner_id": "806cfe42b523435980283312a8028543",
+          "loser_id": "e401025c86894ab1a1d650393758cf7b",
+          "winner": {
+            "id": "806cfe42b523435980283312a8028543",
+            "score": 0.87,
+            "components": {
+              "source_trust": {
+                "weight": 0.45,
+                "value": 0.9,
+                "contribution": 0.405
+              },
+              "confidence": {
+                "weight": 0.25,
+                "value": 0.9,
+                "contribution": 0.225
+              },
+              "recency": {
+                "weight": 0.2,
+                "value": 0.999999,
+                "age_days": 0.0,
+                "contribution": 0.2
+              },
+              "support": {
+                "weight": 0.1,
+                "value": 0.4,
+                "supports": 2,
+                "contribution": 0.04
+              }
+            }
+          },
+          "loser": {
+            "id": "e401025c86894ab1a1d650393758cf7b",
+            "score": 0.645,
+            "components": {
+              "source_trust": {
+                "weight": 0.45,
+                "value": 0.6,
+                "contribution": 0.27
+              },
+              "confidence": {
+                "weight": 0.25,
+                "value": 0.7,
+                "contribution": 0.175
+              },
+              "recency": {
+                "weight": 0.2,
+                "value": 0.999999,
+                "age_days": 0.0,
+                "contribution": 0.2
+              },
+              "support": {
+                "weight": 0.1,
+                "value": 0.0,
+                "supports": 0,
+                "contribution": 0.0
+              }
+            }
+          },
+          "rationale": "806cfe42b523435980283312a8028543 wins (score 0.87) over e401025c86894ab1a1d650393758cf7b (score 0.645): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.",
+          "action": "supersede"
+        },
+        "winner_id": "806cfe42b523435980283312a8028543",
+        "loser_id": "e401025c86894ab1a1d650393758cf7b",
+        "message": "repair 595959fa4e124ff7b464dcabd82408f1: e401025c86894ab1a1d650393758cf7b superseded by 806cfe42b523435980283312a8028543"
+      }
+    },
+    {
+      "step": 4,
+      "title": "Propose repair: API version conflict",
+      "tool": "propose_repair",
+      "input": {
+        "memory_id_a": "fe9e4fb723574e81925af8dd7708919f",
+        "memory_id_b": "d7d932eaaf4e418081a9bd9933008981"
+      },
+      "output": {
+        "winner_id": "fe9e4fb723574e81925af8dd7708919f",
+        "loser_id": "d7d932eaaf4e418081a9bd9933008981",
+        "winner": {
+          "id": "fe9e4fb723574e81925af8dd7708919f",
+          "score": 0.8525,
+          "components": {
+            "source_trust": {
+              "weight": 0.45,
+              "value": 0.95,
+              "contribution": 0.4275
+            },
+            "confidence": {
+              "weight": 0.25,
+              "value": 0.9,
+              "contribution": 0.225
+            },
+            "recency": {
+              "weight": 0.2,
+              "value": 1.0,
+              "age_days": 0.0,
+              "contribution": 0.2
+            },
+            "support": {
+              "weight": 0.1,
+              "value": 0.0,
+              "supports": 0,
+              "contribution": 0.0
+            }
+          }
+        },
+        "loser": {
+          "id": "d7d932eaaf4e418081a9bd9933008981",
+          "score": 0.575,
+          "components": {
+            "source_trust": {
+              "weight": 0.45,
+              "value": 0.5,
+              "contribution": 0.225
+            },
+            "confidence": {
+              "weight": 0.25,
+              "value": 0.6,
+              "contribution": 0.15
+            },
+            "recency": {
+              "weight": 0.2,
+              "value": 0.999999,
+              "age_days": 0.0,
+              "contribution": 0.2
+            },
+            "support": {
+              "weight": 0.1,
+              "value": 0.0,
+              "supports": 0,
+              "contribution": 0.0
+            }
+          }
+        },
+        "rationale": "fe9e4fb723574e81925af8dd7708919f wins (score 0.8525) over d7d932eaaf4e418081a9bd9933008981 (score 0.575): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.",
+        "action": "supersede"
+      }
+    },
+    {
+      "step": 4,
+      "title": "Apply repair: API version conflict",
+      "tool": "apply_repair",
+      "input": {
+        "memory_id_a": "fe9e4fb723574e81925af8dd7708919f",
+        "memory_id_b": "d7d932eaaf4e418081a9bd9933008981",
+        "actor_agent_id": "reviewer"
+      },
+      "output": {
+        "repair": {
+          "action": "supersede",
+          "actor_agent_id": "reviewer",
+          "created_at": "2026-12-09T07:20:13.104214+00:00",
+          "id": "06e24ec53bf045e1ac1e422ab172971f",
+          "loser_id": "d7d932eaaf4e418081a9bd9933008981",
+          "rationale": "fe9e4fb723574e81925af8dd7708919f wins (score 0.8525) over d7d932eaaf4e418081a9bd9933008981 (score 0.575): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.",
+          "scores_json": "{\"winner\": {\"id\": \"fe9e4fb723574e81925af8dd7708919f\", \"score\": 0.8525, \"components\": {\"source_trust\": {\"weight\": 0.45, \"value\": 0.95, \"contribution\": 0.4275}, \"confidence\": {\"weight\": 0.25, \"value\": 0.9, \"contribution\": 0.225}, \"recency\": {\"weight\": 0.2, \"value\": 1.0, \"age_days\": 0.0, \"contribution\": 0.2}, \"support\": {\"weight\": 0.1, \"value\": 0.0, \"supports\": 0, \"contribution\": 0.0}}}, \"loser\": {\"id\": \"d7d932eaaf4e418081a9bd9933008981\", \"score\": 0.575, \"components\": {\"source_trust\": {\"weight\": 0.45, \"value\": 0.5, \"contribution\": 0.225}, \"confidence\": {\"weight\": 0.25, \"value\": 0.6, \"contribution\": 0.15}, \"recency\": {\"weight\": 0.2, \"value\": 0.999999, \"age_days\": 0.0, \"contribution\": 0.2}, \"support\": {\"weight\": 0.1, \"value\": 0.0, \"supports\": 0, \"contribution\": 0.0}}}}",
+          "winner_id": "fe9e4fb723574e81925af8dd7708919f"
+        },
+        "proposal": {
+          "winner_id": "fe9e4fb723574e81925af8dd7708919f",
+          "loser_id": "d7d932eaaf4e418081a9bd9933008981",
+          "winner": {
+            "id": "fe9e4fb723574e81925af8dd7708919f",
+            "score": 0.8525,
+            "components": {
+              "source_trust": {
+                "weight": 0.45,
+                "value": 0.95,
+                "contribution": 0.4275
+              },
+              "confidence": {
+                "weight": 0.25,
+                "value": 0.9,
+                "contribution": 0.225
+              },
+              "recency": {
+                "weight": 0.2,
+                "value": 1.0,
+                "age_days": 0.0,
+                "contribution": 0.2
+              },
+              "support": {
+                "weight": 0.1,
+                "value": 0.0,
+                "supports": 0,
+                "contribution": 0.0
+              }
+            }
+          },
+          "loser": {
+            "id": "d7d932eaaf4e418081a9bd9933008981",
+            "score": 0.575,
+            "components": {
+              "source_trust": {
+                "weight": 0.45,
+                "value": 0.5,
+                "contribution": 0.225
+              },
+              "confidence": {
+                "weight": 0.25,
+                "value": 0.6,
+                "contribution": 0.15
+              },
+              "recency": {
+                "weight": 0.2,
+                "value": 0.999999,
+                "age_days": 0.0,
+                "contribution": 0.2
+              },
+              "support": {
+                "weight": 0.1,
+                "value": 0.0,
+                "supports": 0,
+                "contribution": 0.0
+              }
+            }
+          },
+          "rationale": "fe9e4fb723574e81925af8dd7708919f wins (score 0.8525) over d7d932eaaf4e418081a9bd9933008981 (score 0.575): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.",
+          "action": "supersede"
+        },
+        "winner_id": "fe9e4fb723574e81925af8dd7708919f",
+        "loser_id": "d7d932eaaf4e418081a9bd9933008981",
+        "message": "repair 06e24ec53bf045e1ac1e422ab172971f: d7d932eaaf4e418081a9bd9933008981 superseded by fe9e4fb723574e81925af8dd7708919f"
+      }
+    },
+    {
+      "step": 5,
+      "title": "Recall after repair: resolved answers only",
+      "tool": "recall",
+      "input": {
+        "query": "When is the Apollo launch freeze and which API version should I use?",
+        "agent_id": "ops",
+        "top_k": 8
+      },
+      "output": {
+        "query": "When is the Apollo launch freeze and which API version should I use?",
+        "count": 8,
+        "results": [
+          {
+            "id": "806cfe42b523435980283312a8028543",
+            "text": "Apollo launch freeze is December 20, 2026",
+            "kind": "fact",
+            "subject": "apollo",
+            "predicate": "launch_freeze",
+            "value": "2026-12-20",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:19:59.344717+00:00",
+            "valid_from": "2026-12-09T07:19:59.344717+00:00",
+            "source_trust": 0.9,
+            "fused_score": 0.05,
+            "scores": {
+              "vector": 0.016667,
+              "graph": 0.016667,
+              "keyword": 0.016667,
+              "vector_similarity": 0.7097
+            },
+            "agent": {
+              "id": "researcher",
+              "name": "researcher"
+            },
+            "session_id": "sess_researcher_1",
+            "source": {
+              "kind": "document",
+              "ref": "launch-plan-v3.md",
+              "trust": 0.9
+            },
+            "disputed": false,
+            "contradicts": [
+              "e401025c86894ab1a1d650393758cf7b"
+            ],
+            "supports": [
+              "c8ad5ad378a44b62aa97d78c2d6ddc0e"
+            ],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+            "text": "Launch plan v3 confirms Apollo launch freeze is December 20, 2026",
+            "kind": "observation",
+            "subject": "apollo",
+            "predicate": "launch_freeze",
+            "value": "2026-12-20",
+            "confidence": 0.9,
+            "status": "disputed",
+            "created_at": "2026-12-09T07:20:02.132700+00:00",
+            "valid_from": "2026-12-09T07:20:02.132700+00:00",
+            "source_trust": 0.95,
+            "fused_score": 0.048916,
+            "scores": {
+              "vector": 0.016129,
+              "graph": 0.016393,
+              "keyword": 0.016393,
+              "vector_similarity": 0.6889
+            },
+            "agent": {
+              "id": "reviewer",
+              "name": "reviewer"
+            },
+            "session_id": "sess_reviewer_1",
+            "source": {
+              "kind": "tool_call",
+              "ref": "tool_call:9f7bf0c84c3b47b9ac17912d577f6ce8",
+              "trust": 0.95
+            },
+            "disputed": true,
+            "contradicts": [
+              "e401025c86894ab1a1d650393758cf7b"
+            ],
+            "supports": [
+              "806cfe42b523435980283312a8028543"
+            ],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "fe9e4fb723574e81925af8dd7708919f",
+            "text": "Apollo API base URL is https://api.apollo.dev/v2",
+            "kind": "observation",
+            "subject": "apollo",
+            "predicate": "api_base_url",
+            "value": "https://api.apollo.dev/v2",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:05.428672+00:00",
+            "valid_from": "2026-12-09T07:20:05.428672+00:00",
+            "source_trust": 0.95,
+            "fused_score": 0.047379,
+            "scores": {
+              "vector": 0.015625,
+              "graph": 0.015625,
+              "keyword": 0.016129,
+              "vector_similarity": 0.6776
+            },
+            "agent": {
+              "id": "coder",
+              "name": "coder"
+            },
+            "session_id": "sess_coder_new",
+            "source": {
+              "kind": "tool_call",
+              "ref": "tool_call:f67412d9b6214bf795eaae860edbfda1",
+              "trust": 0.95
+            },
+            "disputed": false,
+            "contradicts": [
+              "d7d932eaaf4e418081a9bd9933008981"
+            ],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "419a7e26d8a64bd98000955180dbd7e0",
+            "text": "Apollo public launch is scheduled for January 15, 2027",
+            "kind": "event",
+            "subject": "apollo",
+            "predicate": "public_launch",
+            "value": "2027-01-15",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:10.437611+00:00",
+            "valid_from": "2026-12-09T07:20:10.437611+00:00",
+            "source_trust": 0.9,
+            "fused_score": 0.046642,
+            "scores": {
+              "vector": 0.015385,
+              "graph": 0.015385,
+              "keyword": 0.015873,
+              "vector_similarity": 0.6387
+            },
+            "agent": {
+              "id": "planner",
+              "name": "planner"
+            },
+            "session_id": "sess_planner_1",
+            "source": {
+              "kind": "document",
+              "ref": "launch-plan-v3.md",
+              "trust": 0.9
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "7180497e8a0245a0a7a7a82b2e8ca71a",
+            "text": "Apollo pricing has three tiers: Starter, Team, and Enterprise",
+            "kind": "fact",
+            "subject": "apollo",
+            "predicate": "pricing_tiers",
+            "value": "Starter,Team,Enterprise",
+            "confidence": 0.85,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:06.515706+00:00",
+            "valid_from": "2026-12-09T07:20:06.515706+00:00",
+            "source_trust": 0.85,
+            "fused_score": 0.045702,
+            "scores": {
+              "vector": 0.014925,
+              "graph": 0.015152,
+              "keyword": 0.015625,
+              "vector_similarity": 0.5925
+            },
+            "agent": {
+              "id": "planner",
+              "name": "planner"
+            },
+            "session_id": "sess_planner_1",
+            "source": {
+              "kind": "document",
+              "ref": "pricing-sheet.md",
+              "trust": 0.85
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "75b7702cf90f4b5ebc25dae7094fb434",
+            "text": "Alice owns the payments module for Apollo",
+            "kind": "fact",
+            "subject": "payments",
+            "predicate": "owner",
+            "value": "Alice",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:07.180370+00:00",
+            "valid_from": "2026-12-09T07:20:07.180370+00:00",
+            "source_trust": 0.8,
+            "fused_score": 0.044803,
+            "scores": {
+              "vector": 0.014493,
+              "graph": 0.014925,
+              "keyword": 0.015385,
+              "vector_similarity": 0.5524
+            },
+            "agent": {
+              "id": "researcher",
+              "name": "researcher"
+            },
+            "session_id": "sess_researcher_1",
+            "source": {
+              "kind": "document",
+              "ref": "team-roster.md",
+              "trust": 0.8
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Alice",
+              "Payments",
+              "Apollo"
+            ]
+          },
+          {
+            "id": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+            "text": "Team decided to use Postgres for Apollo billing",
+            "kind": "decision",
+            "subject": "apollo billing",
+            "predicate": "database",
+            "value": "Postgres",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:08.206207+00:00",
+            "valid_from": "2026-12-09T07:20:08.206207+00:00",
+            "source_trust": 0.7,
+            "fused_score": 0.044589,
+            "scores": {
+              "vector": 0.015152,
+              "graph": 0.014286,
+              "keyword": 0.015152,
+              "vector_similarity": 0.5981
+            },
+            "agent": {
+              "id": "coder",
+              "name": "coder"
+            },
+            "session_id": "sess_coder_new",
+            "source": {
+              "kind": "agent_assertion",
+              "ref": "slack:#eng-decisions",
+              "trust": 0.7
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Payments",
+              "Postgres",
+              "Apollo"
+            ]
+          },
+          {
+            "id": "8789fcbf7d4c48d4835352986310f4b2",
+            "text": "Bob owns Apollo API documentation",
+            "kind": "fact",
+            "subject": "apollo docs",
+            "predicate": "owner",
+            "value": "Bob",
+            "confidence": 0.7,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:10.993300+00:00",
+            "valid_from": "2026-12-09T07:20:10.993300+00:00",
+            "source_trust": 0.6,
+            "fused_score": 0.044337,
+            "scores": {
+              "vector": 0.014706,
+              "graph": 0.014706,
+              "keyword": 0.014925,
+              "vector_similarity": 0.562
+            },
+            "agent": {
+              "id": "reviewer",
+              "name": "reviewer"
+            },
+            "session_id": "sess_reviewer_1",
+            "source": {
+              "kind": "agent_assertion",
+              "ref": "memory:reviewer",
+              "trust": 0.6
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Bob",
+              "Apollo"
+            ]
+          }
+        ],
+        "embedder": "local-hashing-384"
+      }
+    },
+    {
+      "step": 6,
+      "title": "Briefing for a new agent: shared-in facts + repairs",
+      "tool": "agent_briefing",
+      "input": {
+        "agent_id": "ops",
+        "topic": "Apollo launch"
+      },
+      "output": {
+        "agent_id": "ops",
+        "topic": "Apollo launch",
+        "results": [
+          {
+            "id": "806cfe42b523435980283312a8028543",
+            "text": "Apollo launch freeze is December 20, 2026",
+            "kind": "fact",
+            "subject": "apollo",
+            "predicate": "launch_freeze",
+            "value": "2026-12-20",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:19:59.344717+00:00",
+            "valid_from": "2026-12-09T07:19:59.344717+00:00",
+            "source_trust": 0.9,
+            "fused_score": 0.049727,
+            "scores": {
+              "vector": 0.016393,
+              "graph": 0.016667,
+              "keyword": 0.016667,
+              "vector_similarity": 0.7673
+            },
+            "agent": {
+              "id": "researcher",
+              "name": "researcher"
+            },
+            "session_id": "sess_researcher_1",
+            "source": {
+              "kind": "document",
+              "ref": "launch-plan-v3.md",
+              "trust": 0.9
+            },
+            "disputed": false,
+            "contradicts": [
+              "e401025c86894ab1a1d650393758cf7b"
+            ],
+            "supports": [
+              "c8ad5ad378a44b62aa97d78c2d6ddc0e"
+            ],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+            "text": "Launch plan v3 confirms Apollo launch freeze is December 20, 2026",
+            "kind": "observation",
+            "subject": "apollo",
+            "predicate": "launch_freeze",
+            "value": "2026-12-20",
+            "confidence": 0.9,
+            "status": "disputed",
+            "created_at": "2026-12-09T07:20:02.132700+00:00",
+            "valid_from": "2026-12-09T07:20:02.132700+00:00",
+            "source_trust": 0.95,
+            "fused_score": 0.049454,
+            "scores": {
+              "vector": 0.016667,
+              "graph": 0.016393,
+              "keyword": 0.016393,
+              "vector_similarity": 0.7764
+            },
+            "agent": {
+              "id": "reviewer",
+              "name": "reviewer"
+            },
+            "session_id": "sess_reviewer_1",
+            "source": {
+              "kind": "tool_call",
+              "ref": "tool_call:9f7bf0c84c3b47b9ac17912d577f6ce8",
+              "trust": 0.95
+            },
+            "disputed": true,
+            "contradicts": [
+              "e401025c86894ab1a1d650393758cf7b"
+            ],
+            "supports": [
+              "806cfe42b523435980283312a8028543"
+            ],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "419a7e26d8a64bd98000955180dbd7e0",
+            "text": "Apollo public launch is scheduled for January 15, 2027",
+            "kind": "event",
+            "subject": "apollo",
+            "predicate": "public_launch",
+            "value": "2027-01-15",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:10.437611+00:00",
+            "valid_from": "2026-12-09T07:20:10.437611+00:00",
+            "source_trust": 0.9,
+            "fused_score": 0.047387,
+            "scores": {
+              "vector": 0.015873,
+              "graph": 0.015385,
+              "keyword": 0.016129,
+              "vector_similarity": 0.7357
+            },
+            "agent": {
+              "id": "planner",
+              "name": "planner"
+            },
+            "session_id": "sess_planner_1",
+            "source": {
+              "kind": "document",
+              "ref": "launch-plan-v3.md",
+              "trust": 0.9
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "fe9e4fb723574e81925af8dd7708919f",
+            "text": "Apollo API base URL is https://api.apollo.dev/v2",
+            "kind": "observation",
+            "subject": "apollo",
+            "predicate": "api_base_url",
+            "value": "https://api.apollo.dev/v2",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:05.428672+00:00",
+            "valid_from": "2026-12-09T07:20:05.428672+00:00",
+            "source_trust": 0.95,
+            "fused_score": 0.046883,
+            "scores": {
+              "vector": 0.015385,
+              "graph": 0.015625,
+              "keyword": 0.015873,
+              "vector_similarity": 0.6748
+            },
+            "agent": {
+              "id": "coder",
+              "name": "coder"
+            },
+            "session_id": "sess_coder_new",
+            "source": {
+              "kind": "tool_call",
+              "ref": "tool_call:f67412d9b6214bf795eaae860edbfda1",
+              "trust": 0.95
+            },
+            "disputed": false,
+            "contradicts": [
+              "d7d932eaaf4e418081a9bd9933008981"
+            ],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "75b7702cf90f4b5ebc25dae7094fb434",
+            "text": "Alice owns the payments module for Apollo",
+            "kind": "fact",
+            "subject": "payments",
+            "predicate": "owner",
+            "value": "Alice",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:07.180370+00:00",
+            "valid_from": "2026-12-09T07:20:07.180370+00:00",
+            "source_trust": 0.8,
+            "fused_score": 0.045235,
+            "scores": {
+              "vector": 0.014925,
+              "graph": 0.014925,
+              "keyword": 0.015385,
+              "vector_similarity": 0.6336
+            },
+            "agent": {
+              "id": "researcher",
+              "name": "researcher"
+            },
+            "session_id": "sess_researcher_1",
+            "source": {
+              "kind": "document",
+              "ref": "team-roster.md",
+              "trust": 0.8
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Alice",
+              "Payments",
+              "Apollo"
+            ]
+          },
+          {
+            "id": "7180497e8a0245a0a7a7a82b2e8ca71a",
+            "text": "Apollo pricing has three tiers: Starter, Team, and Enterprise",
+            "kind": "fact",
+            "subject": "apollo",
+            "predicate": "pricing_tiers",
+            "value": "Starter,Team,Enterprise",
+            "confidence": 0.85,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:06.515706+00:00",
+            "valid_from": "2026-12-09T07:20:06.515706+00:00",
+            "source_trust": 0.85,
+            "fused_score": 0.045062,
+            "scores": {
+              "vector": 0.014286,
+              "graph": 0.015152,
+              "keyword": 0.015625,
+              "vector_similarity": 0.6179
+            },
+            "agent": {
+              "id": "planner",
+              "name": "planner"
+            },
+            "session_id": "sess_planner_1",
+            "source": {
+              "kind": "document",
+              "ref": "pricing-sheet.md",
+              "trust": 0.85
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "8789fcbf7d4c48d4835352986310f4b2",
+            "text": "Bob owns Apollo API documentation",
+            "kind": "fact",
+            "subject": "apollo docs",
+            "predicate": "owner",
+            "value": "Bob",
+            "confidence": 0.7,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:10.993300+00:00",
+            "valid_from": "2026-12-09T07:20:10.993300+00:00",
+            "source_trust": 0.6,
+            "fused_score": 0.044563,
+            "scores": {
+              "vector": 0.015152,
+              "graph": 0.014706,
+              "keyword": 0.014706,
+              "vector_similarity": 0.6581
+            },
+            "agent": {
+              "id": "reviewer",
+              "name": "reviewer"
+            },
+            "session_id": "sess_reviewer_1",
+            "source": {
+              "kind": "agent_assertion",
+              "ref": "memory:reviewer",
+              "trust": 0.6
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Bob",
+              "Apollo"
+            ]
+          },
+          {
+            "id": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+            "text": "Team decided to use Postgres for Apollo billing",
+            "kind": "decision",
+            "subject": "apollo billing",
+            "predicate": "database",
+            "value": "Postgres",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:08.206207+00:00",
+            "valid_from": "2026-12-09T07:20:08.206207+00:00",
+            "source_trust": 0.7,
+            "fused_score": 0.044143,
+            "scores": {
+              "vector": 0.014706,
+              "graph": 0.014286,
+              "keyword": 0.015152,
+              "vector_similarity": 0.625
+            },
+            "agent": {
+              "id": "coder",
+              "name": "coder"
+            },
+            "session_id": "sess_coder_new",
+            "source": {
+              "kind": "agent_assertion",
+              "ref": "slack:#eng-decisions",
+              "trust": 0.7
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Payments",
+              "Postgres",
+              "Apollo"
+            ]
+          },
+          {
+            "id": "b329f135f09e457a9b98896846162c7e",
+            "text": "Beta cohort onboarded 40 design partners for Apollo",
+            "kind": "event",
+            "subject": "apollo",
+            "predicate": "beta_cohort",
+            "value": "40 design partners",
+            "confidence": 0.85,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:09.763214+00:00",
+            "valid_from": "2026-12-09T07:20:09.763214+00:00",
+            "source_trust": 0.8,
+            "fused_score": 0.043911,
+            "scores": {
+              "vector": 0.014493,
+              "graph": 0.014493,
+              "keyword": 0.014925,
+              "vector_similarity": 0.625
+            },
+            "agent": {
+              "id": "researcher",
+              "name": "researcher"
+            },
+            "session_id": "sess_researcher_1",
+            "source": {
+              "kind": "document",
+              "ref": "beta-report.md",
+              "trust": 0.8
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          }
+        ],
+        "shared_in": [
+          {
+            "id": "806cfe42b523435980283312a8028543",
+            "text": "Apollo launch freeze is December 20, 2026",
+            "kind": "fact",
+            "subject": "apollo",
+            "predicate": "launch_freeze",
+            "value": "2026-12-20",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:19:59.344717+00:00",
+            "valid_from": "2026-12-09T07:19:59.344717+00:00",
+            "source_trust": 0.9,
+            "fused_score": 0.049727,
+            "scores": {
+              "vector": 0.016393,
+              "graph": 0.016667,
+              "keyword": 0.016667,
+              "vector_similarity": 0.7673
+            },
+            "agent": {
+              "id": "researcher",
+              "name": "researcher"
+            },
+            "session_id": "sess_researcher_1",
+            "source": {
+              "kind": "document",
+              "ref": "launch-plan-v3.md",
+              "trust": 0.9
+            },
+            "disputed": false,
+            "contradicts": [
+              "e401025c86894ab1a1d650393758cf7b"
+            ],
+            "supports": [
+              "c8ad5ad378a44b62aa97d78c2d6ddc0e"
+            ],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+            "text": "Launch plan v3 confirms Apollo launch freeze is December 20, 2026",
+            "kind": "observation",
+            "subject": "apollo",
+            "predicate": "launch_freeze",
+            "value": "2026-12-20",
+            "confidence": 0.9,
+            "status": "disputed",
+            "created_at": "2026-12-09T07:20:02.132700+00:00",
+            "valid_from": "2026-12-09T07:20:02.132700+00:00",
+            "source_trust": 0.95,
+            "fused_score": 0.049454,
+            "scores": {
+              "vector": 0.016667,
+              "graph": 0.016393,
+              "keyword": 0.016393,
+              "vector_similarity": 0.7764
+            },
+            "agent": {
+              "id": "reviewer",
+              "name": "reviewer"
+            },
+            "session_id": "sess_reviewer_1",
+            "source": {
+              "kind": "tool_call",
+              "ref": "tool_call:9f7bf0c84c3b47b9ac17912d577f6ce8",
+              "trust": 0.95
+            },
+            "disputed": true,
+            "contradicts": [
+              "e401025c86894ab1a1d650393758cf7b"
+            ],
+            "supports": [
+              "806cfe42b523435980283312a8028543"
+            ],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "419a7e26d8a64bd98000955180dbd7e0",
+            "text": "Apollo public launch is scheduled for January 15, 2027",
+            "kind": "event",
+            "subject": "apollo",
+            "predicate": "public_launch",
+            "value": "2027-01-15",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:10.437611+00:00",
+            "valid_from": "2026-12-09T07:20:10.437611+00:00",
+            "source_trust": 0.9,
+            "fused_score": 0.047387,
+            "scores": {
+              "vector": 0.015873,
+              "graph": 0.015385,
+              "keyword": 0.016129,
+              "vector_similarity": 0.7357
+            },
+            "agent": {
+              "id": "planner",
+              "name": "planner"
+            },
+            "session_id": "sess_planner_1",
+            "source": {
+              "kind": "document",
+              "ref": "launch-plan-v3.md",
+              "trust": 0.9
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "fe9e4fb723574e81925af8dd7708919f",
+            "text": "Apollo API base URL is https://api.apollo.dev/v2",
+            "kind": "observation",
+            "subject": "apollo",
+            "predicate": "api_base_url",
+            "value": "https://api.apollo.dev/v2",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:05.428672+00:00",
+            "valid_from": "2026-12-09T07:20:05.428672+00:00",
+            "source_trust": 0.95,
+            "fused_score": 0.046883,
+            "scores": {
+              "vector": 0.015385,
+              "graph": 0.015625,
+              "keyword": 0.015873,
+              "vector_similarity": 0.6748
+            },
+            "agent": {
+              "id": "coder",
+              "name": "coder"
+            },
+            "session_id": "sess_coder_new",
+            "source": {
+              "kind": "tool_call",
+              "ref": "tool_call:f67412d9b6214bf795eaae860edbfda1",
+              "trust": 0.95
+            },
+            "disputed": false,
+            "contradicts": [
+              "d7d932eaaf4e418081a9bd9933008981"
+            ],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "75b7702cf90f4b5ebc25dae7094fb434",
+            "text": "Alice owns the payments module for Apollo",
+            "kind": "fact",
+            "subject": "payments",
+            "predicate": "owner",
+            "value": "Alice",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:07.180370+00:00",
+            "valid_from": "2026-12-09T07:20:07.180370+00:00",
+            "source_trust": 0.8,
+            "fused_score": 0.045235,
+            "scores": {
+              "vector": 0.014925,
+              "graph": 0.014925,
+              "keyword": 0.015385,
+              "vector_similarity": 0.6336
+            },
+            "agent": {
+              "id": "researcher",
+              "name": "researcher"
+            },
+            "session_id": "sess_researcher_1",
+            "source": {
+              "kind": "document",
+              "ref": "team-roster.md",
+              "trust": 0.8
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Alice",
+              "Payments",
+              "Apollo"
+            ]
+          },
+          {
+            "id": "7180497e8a0245a0a7a7a82b2e8ca71a",
+            "text": "Apollo pricing has three tiers: Starter, Team, and Enterprise",
+            "kind": "fact",
+            "subject": "apollo",
+            "predicate": "pricing_tiers",
+            "value": "Starter,Team,Enterprise",
+            "confidence": 0.85,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:06.515706+00:00",
+            "valid_from": "2026-12-09T07:20:06.515706+00:00",
+            "source_trust": 0.85,
+            "fused_score": 0.045062,
+            "scores": {
+              "vector": 0.014286,
+              "graph": 0.015152,
+              "keyword": 0.015625,
+              "vector_similarity": 0.6179
+            },
+            "agent": {
+              "id": "planner",
+              "name": "planner"
+            },
+            "session_id": "sess_planner_1",
+            "source": {
+              "kind": "document",
+              "ref": "pricing-sheet.md",
+              "trust": 0.85
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          },
+          {
+            "id": "8789fcbf7d4c48d4835352986310f4b2",
+            "text": "Bob owns Apollo API documentation",
+            "kind": "fact",
+            "subject": "apollo docs",
+            "predicate": "owner",
+            "value": "Bob",
+            "confidence": 0.7,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:10.993300+00:00",
+            "valid_from": "2026-12-09T07:20:10.993300+00:00",
+            "source_trust": 0.6,
+            "fused_score": 0.044563,
+            "scores": {
+              "vector": 0.015152,
+              "graph": 0.014706,
+              "keyword": 0.014706,
+              "vector_similarity": 0.6581
+            },
+            "agent": {
+              "id": "reviewer",
+              "name": "reviewer"
+            },
+            "session_id": "sess_reviewer_1",
+            "source": {
+              "kind": "agent_assertion",
+              "ref": "memory:reviewer",
+              "trust": 0.6
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Bob",
+              "Apollo"
+            ]
+          },
+          {
+            "id": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+            "text": "Team decided to use Postgres for Apollo billing",
+            "kind": "decision",
+            "subject": "apollo billing",
+            "predicate": "database",
+            "value": "Postgres",
+            "confidence": 0.9,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:08.206207+00:00",
+            "valid_from": "2026-12-09T07:20:08.206207+00:00",
+            "source_trust": 0.7,
+            "fused_score": 0.044143,
+            "scores": {
+              "vector": 0.014706,
+              "graph": 0.014286,
+              "keyword": 0.015152,
+              "vector_similarity": 0.625
+            },
+            "agent": {
+              "id": "coder",
+              "name": "coder"
+            },
+            "session_id": "sess_coder_new",
+            "source": {
+              "kind": "agent_assertion",
+              "ref": "slack:#eng-decisions",
+              "trust": 0.7
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Payments",
+              "Postgres",
+              "Apollo"
+            ]
+          },
+          {
+            "id": "b329f135f09e457a9b98896846162c7e",
+            "text": "Beta cohort onboarded 40 design partners for Apollo",
+            "kind": "event",
+            "subject": "apollo",
+            "predicate": "beta_cohort",
+            "value": "40 design partners",
+            "confidence": 0.85,
+            "status": "active",
+            "created_at": "2026-12-09T07:20:09.763214+00:00",
+            "valid_from": "2026-12-09T07:20:09.763214+00:00",
+            "source_trust": 0.8,
+            "fused_score": 0.043911,
+            "scores": {
+              "vector": 0.014493,
+              "graph": 0.014493,
+              "keyword": 0.014925,
+              "vector_similarity": 0.625
+            },
+            "agent": {
+              "id": "researcher",
+              "name": "researcher"
+            },
+            "session_id": "sess_researcher_1",
+            "source": {
+              "kind": "document",
+              "ref": "beta-report.md",
+              "trust": 0.8
+            },
+            "disputed": false,
+            "contradicts": [],
+            "supports": [],
+            "superseded_by": null,
+            "entities": [
+              "Apollo"
+            ]
+          }
+        ],
+        "open_disputes": [
+          {
+            "memory_id": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+            "text": "Launch plan v3 confirms Apollo launch freeze is December 20, 2026",
+            "contradicts": [
+              "e401025c86894ab1a1d650393758cf7b"
+            ]
+          }
+        ],
+        "repairs": [
+          {
+            "id": "595959fa4e124ff7b464dcabd82408f1",
+            "action": "supersede",
+            "rationale": "806cfe42b523435980283312a8028543 wins (score 0.87) over e401025c86894ab1a1d650393758cf7b (score 0.645): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.",
+            "winner_id": "806cfe42b523435980283312a8028543",
+            "loser_id": "e401025c86894ab1a1d650393758cf7b",
+            "created_at": "2026-12-09T07:20:12.924267+00:00"
+          },
+          {
+            "id": "06e24ec53bf045e1ac1e422ab172971f",
+            "action": "supersede",
+            "rationale": "fe9e4fb723574e81925af8dd7708919f wins (score 0.8525) over d7d932eaaf4e418081a9bd9933008981 (score 0.575): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.",
+            "winner_id": "fe9e4fb723574e81925af8dd7708919f",
+            "loser_id": "d7d932eaaf4e418081a9bd9933008981",
+            "created_at": "2026-12-09T07:20:13.104214+00:00"
+          }
+        ],
+        "briefing_text": "Agent briefing for ops on topic: Apollo launch\n\nShared-in facts (written by other agents):\n  - [researcher] Apollo launch freeze is December 20, 2026 (status=active, trust=0.9)\n  - [reviewer] Launch plan v3 confirms Apollo launch freeze is December 20, 2026 (status=disputed, trust=0.95)\n  - [planner] Apollo public launch is scheduled for January 15, 2027 (status=active, trust=0.9)\n  - [coder] Apollo API base URL is https://api.apollo.dev/v2 (status=active, trust=0.95)\n  - [researcher] Alice owns the payments module for Apollo (status=active, trust=0.8)\n  - [planner] Apollo pricing has three tiers: Starter, Team, and Enterprise (status=active, trust=0.85)\n  - [reviewer] Bob owns Apollo API documentation (status=active, trust=0.6)\n  - [coder] Team decided to use Postgres for Apollo billing (status=active, trust=0.7)\n  - [researcher] Beta cohort onboarded 40 design partners for Apollo (status=active, trust=0.8)\n\nOpen disputes:\n  - DISPUTED: Launch plan v3 confirms Apollo launch freeze is December 20, 2026 (vs ['e401025c86894ab1a1d650393758cf7b'])\n\nRecent repairs touching these memories:\n  - supersede: 806cfe42b523435980283312a8028543 wins (score 0.87) over e401025c86894ab1a1d650393758cf7b (score 0.645): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.\n  - supersede: fe9e4fb723574e81925af8dd7708919f wins (score 0.8525) over d7d932eaaf4e418081a9bd9933008981 (score 0.575): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.\n\nTotal relevant memories: 9"
+      }
+    },
+    {
+      "step": 7,
+      "title": "Trace provenance of the winning freeze memory",
+      "tool": "trace_provenance",
+      "input": {
+        "memory_id": "806cfe42b523435980283312a8028543"
+      },
+      "output": {
+        "memory": {
+          "confidence": 0.9,
+          "created_at": "2026-12-09T07:19:59.344717+00:00",
+          "disputed": false,
+          "embedding": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.37796446681022644,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.37796446681022644,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.37796446681022644,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.37796446681022644,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.37796446681022644,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.37796446681022644,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.37796446681022644,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "id": "806cfe42b523435980283312a8028543",
+          "kind": "fact",
+          "predicate": "launch_freeze",
+          "source_trust": 0.9,
+          "status": "active",
+          "subject": "apollo",
+          "text": "Apollo launch freeze is December 20, 2026",
+          "tokens": [
+            "20",
+            "2026",
+            "apollo",
+            "december",
+            "freeze",
+            "is",
+            "launch"
+          ],
+          "valid_from": "2026-12-09T07:19:59.344717+00:00",
+          "value": "2026-12-20",
+          "value_norm": "2026-12-20"
+        },
+        "writers": [
+          {
+            "id": "researcher",
+            "name": "researcher",
+            "role": "agent"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "sess_researcher_1",
+            "label": "",
+            "started_at": "2026-12-09T07:19:59.051188+00:00"
+          }
+        ],
+        "sources": [
+          {
+            "id": "ec3301a533e9413c83b641c017f17539",
+            "kind": "document",
+            "ref": "launch-plan-v3.md",
+            "trust": 0.9,
+            "created_at": "2026-12-09T07:19:59.344717+00:00"
+          }
+        ],
+        "tool_calls": [],
+        "entities": [
+          {
+            "id": "ent_31f2385ba9cc",
+            "name": "Apollo",
+            "type": "other"
+          }
+        ],
+        "supports": [
+          {
+            "id": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+            "text": "Launch plan v3 confirms Apollo launch freeze is December 20, 2026",
+            "status": "disputed"
+          },
+          {
+            "id": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+            "text": "Launch plan v3 confirms Apollo launch freeze is December 20, 2026",
+            "status": "disputed"
+          }
+        ],
+        "contradicts": [
+          {
+            "id": "e401025c86894ab1a1d650393758cf7b",
+            "text": "Apollo launch freeze is December 18, 2026",
+            "status": "superseded"
+          },
+          {
+            "id": "e401025c86894ab1a1d650393758cf7b",
+            "text": "Apollo launch freeze is December 18, 2026",
+            "status": "superseded"
+          }
+        ],
+        "supersession_chain": [
+          {
+            "id": "e401025c86894ab1a1d650393758cf7b",
+            "text": "Apollo launch freeze is December 18, 2026",
+            "status": "superseded",
+            "created_at": "2026-12-09T07:20:00.198613+00:00",
+            "relation": "superseded_by"
+          }
+        ],
+        "repairs": [
+          {
+            "id": "595959fa4e124ff7b464dcabd82408f1",
+            "action": "supersede",
+            "rationale": "806cfe42b523435980283312a8028543 wins (score 0.87) over e401025c86894ab1a1d650393758cf7b (score 0.645): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.",
+            "winner_id": "806cfe42b523435980283312a8028543",
+            "loser_id": "e401025c86894ab1a1d650393758cf7b",
+            "scores_json": "{\"winner\": {\"id\": \"806cfe42b523435980283312a8028543\", \"score\": 0.87, \"components\": {\"source_trust\": {\"weight\": 0.45, \"value\": 0.9, \"contribution\": 0.405}, \"confidence\": {\"weight\": 0.25, \"value\": 0.9, \"contribution\": 0.225}, \"recency\": {\"weight\": 0.2, \"value\": 0.999999, \"age_days\": 0.0, \"contribution\": 0.2}, \"support\": {\"weight\": 0.1, \"value\": 0.4, \"supports\": 2, \"contribution\": 0.04}}}, \"loser\": {\"id\": \"e401025c86894ab1a1d650393758cf7b\", \"score\": 0.645, \"components\": {\"source_trust\": {\"weight\": 0.45, \"value\": 0.6, \"contribution\": 0.27}, \"confidence\": {\"weight\": 0.25, \"value\": 0.7, \"contribution\": 0.175}, \"recency\": {\"weight\": 0.2, \"value\": 0.999999, \"age_days\": 0.0, \"contribution\": 0.2}, \"support\": {\"weight\": 0.1, \"value\": 0.0, \"supports\": 0, \"contribution\": 0.0}}}}",
+            "actor_agent_id": "reviewer",
+            "created_at": "2026-12-09T07:20:12.924267+00:00",
+            "performed_by": [
+              "reviewer"
+            ]
+          }
+        ],
+        "chain_text": [
+          "Memory 806cfe42b523435980283312a8028543: \"Apollo launch freeze is December 20, 2026\"",
+          "  written by agent researcher (researcher)",
+          "  produced in session sess_researcher_1",
+          "  sourced from document ref=launch-plan-v3.md trust=0.9",
+          "  about entity Apollo (other)",
+          "  CONTRADICTS e401025c86894ab1a1d650393758cf7b: \"Apollo launch freeze is December 18, 2026\" [superseded]",
+          "  CONTRADICTS e401025c86894ab1a1d650393758cf7b: \"Apollo launch freeze is December 18, 2026\" [superseded]",
+          "  SUPPORTS c8ad5ad378a44b62aa97d78c2d6ddc0e: \"Launch plan v3 confirms Apollo launch freeze is December 20, 2026\" [disputed]",
+          "  SUPPORTS c8ad5ad378a44b62aa97d78c2d6ddc0e: \"Launch plan v3 confirms Apollo launch freeze is December 20, 2026\" [disputed]",
+          "  supersession chain: superseded_by e401025c86894ab1a1d650393758cf7b \"Apollo launch freeze is December 18, 2026\" [superseded]",
+          "  repair 595959fa4e124ff7b464dcabd82408f1 (supersede): 806cfe42b523435980283312a8028543 wins (score 0.87) over e401025c86894ab1a1d650393758cf7b (score 0.645): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively."
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "title": "Graph stats",
+      "tool": "graph_stats",
+      "input": {},
+      "output": {
+        "store_path": "data/demo.rl",
+        "store_size_bytes": 114688,
+        "nodes_by_label": {
+          "Agent": 5,
+          "Session": 6,
+          "Source": 12,
+          "Memory": 12,
+          "Entity": 5,
+          "ToolCall": 2,
+          "Repair": 2
+        },
+        "relationships_by_type": {
+          "HAS_SESSION": 6,
+          "WROTE": 12,
+          "PRODUCED": 12,
+          "SOURCED_FROM": 12,
+          "ABOUT": 17,
+          "CONTRADICTS": 6,
+          "SUPPORTS": 2,
+          "SUPERSEDES": 2,
+          "RELATED_TO": 6,
+          "CALLED": 2,
+          "PERFORMED": 2,
+          "EVIDENCES": 2,
+          "RESOLVES": 4
+        },
+        "memories_by_status": {
+          "active": 9,
+          "disputed": 1,
+          "superseded": 2
+        },
+        "indexes": [
+          {
+            "id": 0,
+            "name": "index_1b9dcc97",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "LOOKUP",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": null,
+            "properties": null,
+            "indexProvider": "token-lookup-1.0",
+            "owningConstraint": null,
+            "lastRead": null,
+            "readCount": 0
+          },
+          {
+            "id": 0,
+            "name": "index_460996c0",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "LOOKUP",
+            "entityType": "NODE",
+            "labelsOrTypes": null,
+            "properties": null,
+            "indexProvider": "token-lookup-1.0",
+            "owningConstraint": null,
+            "lastRead": null,
+            "readCount": 0
+          },
+          {
+            "id": 0,
+            "name": "agent_id_unique",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Agent"
+            ],
+            "properties": [
+              "id"
+            ],
+            "indexProvider": "range-1.0",
+            "owningConstraint": "agent_id_unique",
+            "lastRead": null,
+            "readCount": 0
+          },
+          {
+            "id": 0,
+            "name": "entity_id_unique",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Entity"
+            ],
+            "properties": [
+              "id"
+            ],
+            "indexProvider": "range-1.0",
+            "owningConstraint": "entity_id_unique",
+            "lastRead": null,
+            "readCount": 0
+          },
+          {
+            "id": 0,
+            "name": "entity_name_unique",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Entity"
+            ],
+            "properties": [
+              "norm_name"
+            ],
+            "indexProvider": "range-1.0",
+            "owningConstraint": "entity_name_unique",
+            "lastRead": null,
+            "readCount": 0
+          },
+          {
+            "id": 0,
+            "name": "mem_text_ft",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "FULLTEXT",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Memory"
+            ],
+            "properties": [
+              "text"
+            ],
+            "indexProvider": "fulltext-2.0",
+            "owningConstraint": null,
+            "lastRead": null,
+            "readCount": 0
+          },
+          {
+            "id": 0,
+            "name": "mem_vec",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "VECTOR",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Memory"
+            ],
+            "properties": [
+              "embedding"
+            ],
+            "indexProvider": "vector-2026.08",
+            "owningConstraint": null,
+            "lastRead": null,
+            "readCount": 0
+          },
+          {
+            "id": 0,
+            "name": "memory_id_unique",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Memory"
+            ],
+            "properties": [
+              "id"
+            ],
+            "indexProvider": "range-1.0",
+            "owningConstraint": "memory_id_unique",
+            "lastRead": null,
+            "readCount": 0
+          },
+          {
+            "id": 0,
+            "name": "repair_id_unique",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Repair"
+            ],
+            "properties": [
+              "id"
+            ],
+            "indexProvider": "range-1.0",
+            "owningConstraint": "repair_id_unique",
+            "lastRead": null,
+            "readCount": 0
+          },
+          {
+            "id": 0,
+            "name": "session_id_unique",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Session"
+            ],
+            "properties": [
+              "id"
+            ],
+            "indexProvider": "range-1.0",
+            "owningConstraint": "session_id_unique",
+            "lastRead": null,
+            "readCount": 0
+          },
+          {
+            "id": 0,
+            "name": "source_id_unique",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Source"
+            ],
+            "properties": [
+              "id"
+            ],
+            "indexProvider": "range-1.0",
+            "owningConstraint": "source_id_unique",
+            "lastRead": null,
+            "readCount": 0
+          },
+          {
+            "id": 0,
+            "name": "toolcall_id_unique",
+            "state": "ONLINE",
+            "populationPercent": 100.0,
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "ToolCall"
+            ],
+            "properties": [
+              "id"
+            ],
+            "indexProvider": "range-1.0",
+            "owningConstraint": "toolcall_id_unique",
+            "lastRead": null,
+            "readCount": 0
+          }
+        ],
+        "embedder": "local-hashing-384"
+      }
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "key": "researcher",
+        "label": "Agent",
+        "props": {
+          "created_at": "2026-12-09T07:19:58.892165+00:00",
+          "id": "researcher",
+          "name": "researcher",
+          "role": "agent"
+        }
+      },
+      {
+        "key": "sess_researcher_1",
+        "label": "Session",
+        "props": {
+          "agent_id": "researcher",
+          "id": "sess_researcher_1",
+          "label": "",
+          "started_at": "2026-12-09T07:19:59.051188+00:00"
+        }
+      },
+      {
+        "key": "ec3301a533e9413c83b641c017f17539",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:19:59.344717+00:00",
+          "id": "ec3301a533e9413c83b641c017f17539",
+          "kind": "document",
+          "ref": "launch-plan-v3.md",
+          "trust": 0.9
+        }
+      },
+      {
+        "key": "806cfe42b523435980283312a8028543",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.9,
+          "created_at": "2026-12-09T07:19:59.344717+00:00",
+          "disputed": false,
+          "id": "806cfe42b523435980283312a8028543",
+          "kind": "fact",
+          "predicate": "launch_freeze",
+          "source_trust": 0.9,
+          "status": "active",
+          "subject": "apollo",
+          "text": "Apollo launch freeze is December 20, 2026",
+          "valid_from": "2026-12-09T07:19:59.344717+00:00",
+          "value": "2026-12-20",
+          "value_norm": "2026-12-20"
+        }
+      },
+      {
+        "key": "ent_31f2385ba9cc",
+        "label": "Entity",
+        "props": {
+          "id": "ent_31f2385ba9cc",
+          "name": "Apollo",
+          "norm_name": "apollo",
+          "type": "other"
+        }
+      },
+      {
+        "key": "planner",
+        "label": "Agent",
+        "props": {
+          "created_at": "2026-12-09T07:19:59.904548+00:00",
+          "id": "planner",
+          "name": "planner",
+          "role": "agent"
+        }
+      },
+      {
+        "key": "sess_planner_1",
+        "label": "Session",
+        "props": {
+          "agent_id": "planner",
+          "id": "sess_planner_1",
+          "label": "",
+          "started_at": "2026-12-09T07:20:00.052136+00:00"
+        }
+      },
+      {
+        "key": "aae39acf9f504a0eb21cea5a589d5f35",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:20:00.198613+00:00",
+          "id": "aae39acf9f504a0eb21cea5a589d5f35",
+          "kind": "user_message",
+          "ref": "slack:#launch-planning",
+          "trust": 0.6
+        }
+      },
+      {
+        "key": "e401025c86894ab1a1d650393758cf7b",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.7,
+          "created_at": "2026-12-09T07:20:00.198613+00:00",
+          "disputed": false,
+          "id": "e401025c86894ab1a1d650393758cf7b",
+          "kind": "fact",
+          "predicate": "launch_freeze",
+          "source_trust": 0.6,
+          "status": "superseded",
+          "subject": "apollo",
+          "text": "Apollo launch freeze is December 18, 2026",
+          "valid_from": "2026-12-09T07:20:00.198613+00:00",
+          "valid_to": "2026-12-09T07:20:12.924267+00:00",
+          "value": "2026-12-18",
+          "value_norm": "2026-12-18"
+        }
+      },
+      {
+        "key": "reviewer",
+        "label": "Agent",
+        "props": {
+          "created_at": "2026-12-09T07:20:01.271726+00:00",
+          "id": "reviewer",
+          "name": "reviewer",
+          "role": "agent"
+        }
+      },
+      {
+        "key": "9f7bf0c84c3b47b9ac17912d577f6ce8",
+        "label": "ToolCall",
+        "props": {
+          "agent_id": "reviewer",
+          "created_at": "2026-12-09T07:20:01.367384+00:00",
+          "id": "9f7bf0c84c3b47b9ac17912d577f6ce8",
+          "session_id": "sess_reviewer_1",
+          "summary": "read launch-plan-v3.md section 4: freeze date",
+          "tool": "doc_read"
+        }
+      },
+      {
+        "key": "sess_reviewer_1",
+        "label": "Session",
+        "props": {
+          "agent_id": "reviewer",
+          "id": "sess_reviewer_1",
+          "label": "",
+          "started_at": "2026-12-09T07:20:01.874614+00:00"
+        }
+      },
+      {
+        "key": "f2e44c61937246f09e6ed60bb6ea2513",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:20:02.132700+00:00",
+          "id": "f2e44c61937246f09e6ed60bb6ea2513",
+          "kind": "tool_call",
+          "ref": "tool_call:9f7bf0c84c3b47b9ac17912d577f6ce8",
+          "trust": 0.95
+        }
+      },
+      {
+        "key": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.9,
+          "created_at": "2026-12-09T07:20:02.132700+00:00",
+          "id": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+          "kind": "observation",
+          "predicate": "launch_freeze",
+          "source_trust": 0.95,
+          "status": "disputed",
+          "subject": "apollo",
+          "text": "Launch plan v3 confirms Apollo launch freeze is December 20, 2026",
+          "valid_from": "2026-12-09T07:20:02.132700+00:00",
+          "value": "2026-12-20",
+          "value_norm": "2026-12-20"
+        }
+      },
+      {
+        "key": "coder",
+        "label": "Agent",
+        "props": {
+          "created_at": "2026-12-09T07:20:03.727778+00:00",
+          "id": "coder",
+          "name": "coder",
+          "role": "agent"
+        }
+      },
+      {
+        "key": "sess_coder_old",
+        "label": "Session",
+        "props": {
+          "agent_id": "coder",
+          "id": "sess_coder_old",
+          "label": "",
+          "started_at": "2026-12-09T07:20:03.936330+00:00"
+        }
+      },
+      {
+        "key": "a3e857765ee149579d98f2ac1faf027b",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:20:04.119126+00:00",
+          "id": "a3e857765ee149579d98f2ac1faf027b",
+          "kind": "agent_assertion",
+          "ref": "memory:coder-early",
+          "trust": 0.5
+        }
+      },
+      {
+        "key": "d7d932eaaf4e418081a9bd9933008981",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.6,
+          "created_at": "2026-12-09T07:20:04.119126+00:00",
+          "disputed": false,
+          "id": "d7d932eaaf4e418081a9bd9933008981",
+          "kind": "fact",
+          "predicate": "api_base_url",
+          "source_trust": 0.5,
+          "status": "superseded",
+          "subject": "apollo",
+          "text": "Apollo API base URL is https://api.apollo.dev/v1",
+          "valid_from": "2026-12-09T07:20:04.119126+00:00",
+          "valid_to": "2026-12-09T07:20:13.104214+00:00",
+          "value": "https://api.apollo.dev/v1",
+          "value_norm": "https://api.apollo.dev/v1"
+        }
+      },
+      {
+        "key": "f67412d9b6214bf795eaae860edbfda1",
+        "label": "ToolCall",
+        "props": {
+          "agent_id": "coder",
+          "created_at": "2026-12-09T07:20:04.773097+00:00",
+          "id": "f67412d9b6214bf795eaae860edbfda1",
+          "session_id": "sess_coder_new",
+          "summary": "https://api.apollo.dev/v2/health -> 200",
+          "tool": "http_get"
+        }
+      },
+      {
+        "key": "sess_coder_new",
+        "label": "Session",
+        "props": {
+          "agent_id": "coder",
+          "id": "sess_coder_new",
+          "label": "",
+          "started_at": "2026-12-09T07:20:05.170104+00:00"
+        }
+      },
+      {
+        "key": "7257bef82d4b4597a0a3bab45506fc04",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:20:05.428672+00:00",
+          "id": "7257bef82d4b4597a0a3bab45506fc04",
+          "kind": "tool_call",
+          "ref": "tool_call:f67412d9b6214bf795eaae860edbfda1",
+          "trust": 0.95
+        }
+      },
+      {
+        "key": "fe9e4fb723574e81925af8dd7708919f",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.9,
+          "created_at": "2026-12-09T07:20:05.428672+00:00",
+          "disputed": false,
+          "id": "fe9e4fb723574e81925af8dd7708919f",
+          "kind": "observation",
+          "predicate": "api_base_url",
+          "source_trust": 0.95,
+          "status": "active",
+          "subject": "apollo",
+          "text": "Apollo API base URL is https://api.apollo.dev/v2",
+          "valid_from": "2026-12-09T07:20:05.428672+00:00",
+          "value": "https://api.apollo.dev/v2",
+          "value_norm": "https://api.apollo.dev/v2"
+        }
+      },
+      {
+        "key": "6bb9c7c57ab44d0bbf2e1fb976095227",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:20:06.515706+00:00",
+          "id": "6bb9c7c57ab44d0bbf2e1fb976095227",
+          "kind": "document",
+          "ref": "pricing-sheet.md",
+          "trust": 0.85
+        }
+      },
+      {
+        "key": "7180497e8a0245a0a7a7a82b2e8ca71a",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.85,
+          "created_at": "2026-12-09T07:20:06.515706+00:00",
+          "id": "7180497e8a0245a0a7a7a82b2e8ca71a",
+          "kind": "fact",
+          "predicate": "pricing_tiers",
+          "source_trust": 0.85,
+          "status": "active",
+          "subject": "apollo",
+          "text": "Apollo pricing has three tiers: Starter, Team, and Enterprise",
+          "valid_from": "2026-12-09T07:20:06.515706+00:00",
+          "value": "Starter,Team,Enterprise",
+          "value_norm": "starter,team,enterprise"
+        }
+      },
+      {
+        "key": "a5a67fb5f3b24edb99f22355a5bf7667",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:20:07.180370+00:00",
+          "id": "a5a67fb5f3b24edb99f22355a5bf7667",
+          "kind": "document",
+          "ref": "team-roster.md",
+          "trust": 0.8
+        }
+      },
+      {
+        "key": "75b7702cf90f4b5ebc25dae7094fb434",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.9,
+          "created_at": "2026-12-09T07:20:07.180370+00:00",
+          "id": "75b7702cf90f4b5ebc25dae7094fb434",
+          "kind": "fact",
+          "predicate": "owner",
+          "source_trust": 0.8,
+          "status": "active",
+          "subject": "payments",
+          "text": "Alice owns the payments module for Apollo",
+          "valid_from": "2026-12-09T07:20:07.180370+00:00",
+          "value": "Alice",
+          "value_norm": "alice"
+        }
+      },
+      {
+        "key": "ent_84d5eaf713c9",
+        "label": "Entity",
+        "props": {
+          "id": "ent_84d5eaf713c9",
+          "name": "Payments",
+          "norm_name": "payments",
+          "type": "other"
+        }
+      },
+      {
+        "key": "ent_6384e2b2184b",
+        "label": "Entity",
+        "props": {
+          "id": "ent_6384e2b2184b",
+          "name": "Alice",
+          "norm_name": "alice",
+          "type": "other"
+        }
+      },
+      {
+        "key": "e6fc854b30844ce4b42b376fcfccd1fb",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:20:08.206207+00:00",
+          "id": "e6fc854b30844ce4b42b376fcfccd1fb",
+          "kind": "agent_assertion",
+          "ref": "slack:#eng-decisions",
+          "trust": 0.7
+        }
+      },
+      {
+        "key": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.9,
+          "created_at": "2026-12-09T07:20:08.206207+00:00",
+          "id": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+          "kind": "decision",
+          "predicate": "database",
+          "source_trust": 0.7,
+          "status": "active",
+          "subject": "apollo billing",
+          "text": "Team decided to use Postgres for Apollo billing",
+          "valid_from": "2026-12-09T07:20:08.206207+00:00",
+          "value": "Postgres",
+          "value_norm": "postgres"
+        }
+      },
+      {
+        "key": "ent_e8a48653851e",
+        "label": "Entity",
+        "props": {
+          "id": "ent_e8a48653851e",
+          "name": "Postgres",
+          "norm_name": "postgres",
+          "type": "other"
+        }
+      },
+      {
+        "key": "ops",
+        "label": "Agent",
+        "props": {
+          "created_at": "2026-12-09T07:20:08.963571+00:00",
+          "id": "ops",
+          "name": "ops",
+          "role": "agent"
+        }
+      },
+      {
+        "key": "sess_ops_1",
+        "label": "Session",
+        "props": {
+          "agent_id": "ops",
+          "id": "sess_ops_1",
+          "label": "",
+          "started_at": "2026-12-09T07:20:09.083947+00:00"
+        }
+      },
+      {
+        "key": "8c8873ee1ef941549bb6e26319196a31",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:20:09.216756+00:00",
+          "id": "8c8873ee1ef941549bb6e26319196a31",
+          "kind": "user_message",
+          "ref": "slack:#general",
+          "trust": 0.6
+        }
+      },
+      {
+        "key": "f884510fe322427889a10023fdae94bb",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.7,
+          "created_at": "2026-12-09T07:20:09.216756+00:00",
+          "id": "f884510fe322427889a10023fdae94bb",
+          "kind": "preference",
+          "predicate": "standup_time",
+          "source_trust": 0.6,
+          "status": "active",
+          "subject": "team",
+          "text": "Team prefers standup meetings at 09:30",
+          "valid_from": "2026-12-09T07:20:09.216756+00:00",
+          "value": "09:30",
+          "value_norm": "09:30"
+        }
+      },
+      {
+        "key": "dd37b9eff0b8469da1f922fea1fc9956",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:20:09.763214+00:00",
+          "id": "dd37b9eff0b8469da1f922fea1fc9956",
+          "kind": "document",
+          "ref": "beta-report.md",
+          "trust": 0.8
+        }
+      },
+      {
+        "key": "b329f135f09e457a9b98896846162c7e",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.85,
+          "created_at": "2026-12-09T07:20:09.763214+00:00",
+          "id": "b329f135f09e457a9b98896846162c7e",
+          "kind": "event",
+          "predicate": "beta_cohort",
+          "source_trust": 0.8,
+          "status": "active",
+          "subject": "apollo",
+          "text": "Beta cohort onboarded 40 design partners for Apollo",
+          "valid_from": "2026-12-09T07:20:09.763214+00:00",
+          "value": "40 design partners",
+          "value_norm": "40 design partners"
+        }
+      },
+      {
+        "key": "4890ac46e00c4f7b85452395b615a65f",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:20:10.437611+00:00",
+          "id": "4890ac46e00c4f7b85452395b615a65f",
+          "kind": "document",
+          "ref": "launch-plan-v3.md",
+          "trust": 0.9
+        }
+      },
+      {
+        "key": "419a7e26d8a64bd98000955180dbd7e0",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.9,
+          "created_at": "2026-12-09T07:20:10.437611+00:00",
+          "id": "419a7e26d8a64bd98000955180dbd7e0",
+          "kind": "event",
+          "predicate": "public_launch",
+          "source_trust": 0.9,
+          "status": "active",
+          "subject": "apollo",
+          "text": "Apollo public launch is scheduled for January 15, 2027",
+          "valid_from": "2026-12-09T07:20:10.437611+00:00",
+          "value": "2027-01-15",
+          "value_norm": "2027-01-15"
+        }
+      },
+      {
+        "key": "a2af151ebdf5478e9d9f607303eb9671",
+        "label": "Source",
+        "props": {
+          "created_at": "2026-12-09T07:20:10.993300+00:00",
+          "id": "a2af151ebdf5478e9d9f607303eb9671",
+          "kind": "agent_assertion",
+          "ref": "memory:reviewer",
+          "trust": 0.6
+        }
+      },
+      {
+        "key": "8789fcbf7d4c48d4835352986310f4b2",
+        "label": "Memory",
+        "props": {
+          "confidence": 0.7,
+          "created_at": "2026-12-09T07:20:10.993300+00:00",
+          "id": "8789fcbf7d4c48d4835352986310f4b2",
+          "kind": "fact",
+          "predicate": "owner",
+          "source_trust": 0.6,
+          "status": "active",
+          "subject": "apollo docs",
+          "text": "Bob owns Apollo API documentation",
+          "valid_from": "2026-12-09T07:20:10.993300+00:00",
+          "value": "Bob",
+          "value_norm": "bob"
+        }
+      },
+      {
+        "key": "ent_9f9d51bc70ef",
+        "label": "Entity",
+        "props": {
+          "id": "ent_9f9d51bc70ef",
+          "name": "Bob",
+          "norm_name": "bob",
+          "type": "other"
+        }
+      },
+      {
+        "key": "595959fa4e124ff7b464dcabd82408f1",
+        "label": "Repair",
+        "props": {
+          "action": "supersede",
+          "actor_agent_id": "reviewer",
+          "created_at": "2026-12-09T07:20:12.924267+00:00",
+          "id": "595959fa4e124ff7b464dcabd82408f1",
+          "loser_id": "e401025c86894ab1a1d650393758cf7b",
+          "rationale": "806cfe42b523435980283312a8028543 wins (score 0.87) over e401025c86894ab1a1d650393758cf7b (score 0.645): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.",
+          "scores_json": "{\"winner\": {\"id\": \"806cfe42b523435980283312a8028543\", \"score\": 0.87, \"components\": {\"source_trust\": {\"weight\": 0.45, \"value\": 0.9, \"contribution\": 0.405}, \"confidence\": {\"weight\": 0.25, \"value\": 0.9, \"contribution\": 0.225}, \"recency\": {\"weight\": 0.2, \"value\": 0.999999, \"age_days\": 0.0, \"contribution\": 0.2}, \"support\": {\"weight\": 0.1, \"value\": 0.4, \"supports\": 2, \"contribution\": 0.04}}}, \"loser\": {\"id\": \"e401025c86894ab1a1d650393758cf7b\", \"score\": 0.645, \"components\": {\"source_trust\": {\"weight\": 0.45, \"value\": 0.6, \"contribution\": 0.27}, \"confidence\": {\"weight\": 0.25, \"value\": 0.7, \"contribution\": 0.175}, \"recency\": {\"weight\": 0.2, \"value\": 0.999999, \"age_days\": 0.0, \"contribution\": 0.2}, \"support\": {\"weight\": 0.1, \"value\": 0.0, \"supports\": 0, \"contribution\": 0.0}}}}",
+          "winner_id": "806cfe42b523435980283312a8028543"
+        }
+      },
+      {
+        "key": "06e24ec53bf045e1ac1e422ab172971f",
+        "label": "Repair",
+        "props": {
+          "action": "supersede",
+          "actor_agent_id": "reviewer",
+          "created_at": "2026-12-09T07:20:13.104214+00:00",
+          "id": "06e24ec53bf045e1ac1e422ab172971f",
+          "loser_id": "d7d932eaaf4e418081a9bd9933008981",
+          "rationale": "fe9e4fb723574e81925af8dd7708919f wins (score 0.8525) over d7d932eaaf4e418081a9bd9933008981 (score 0.575): higher source_trust/confidence/recency/support blend. Repair supersedes the loser non-destructively.",
+          "scores_json": "{\"winner\": {\"id\": \"fe9e4fb723574e81925af8dd7708919f\", \"score\": 0.8525, \"components\": {\"source_trust\": {\"weight\": 0.45, \"value\": 0.95, \"contribution\": 0.4275}, \"confidence\": {\"weight\": 0.25, \"value\": 0.9, \"contribution\": 0.225}, \"recency\": {\"weight\": 0.2, \"value\": 1.0, \"age_days\": 0.0, \"contribution\": 0.2}, \"support\": {\"weight\": 0.1, \"value\": 0.0, \"supports\": 0, \"contribution\": 0.0}}}, \"loser\": {\"id\": \"d7d932eaaf4e418081a9bd9933008981\", \"score\": 0.575, \"components\": {\"source_trust\": {\"weight\": 0.45, \"value\": 0.5, \"contribution\": 0.225}, \"confidence\": {\"weight\": 0.25, \"value\": 0.6, \"contribution\": 0.15}, \"recency\": {\"weight\": 0.2, \"value\": 0.999999, \"age_days\": 0.0, \"contribution\": 0.2}, \"support\": {\"weight\": 0.1, \"value\": 0.0, \"supports\": 0, \"contribution\": 0.0}}}}",
+          "winner_id": "fe9e4fb723574e81925af8dd7708919f"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "researcher",
+        "target": "sess_researcher_1",
+        "type": "HAS_SESSION"
+      },
+      {
+        "source": "researcher",
+        "target": "b329f135f09e457a9b98896846162c7e",
+        "type": "WROTE"
+      },
+      {
+        "source": "researcher",
+        "target": "75b7702cf90f4b5ebc25dae7094fb434",
+        "type": "WROTE"
+      },
+      {
+        "source": "researcher",
+        "target": "806cfe42b523435980283312a8028543",
+        "type": "WROTE"
+      },
+      {
+        "source": "sess_researcher_1",
+        "target": "b329f135f09e457a9b98896846162c7e",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "sess_researcher_1",
+        "target": "75b7702cf90f4b5ebc25dae7094fb434",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "sess_researcher_1",
+        "target": "806cfe42b523435980283312a8028543",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "806cfe42b523435980283312a8028543",
+        "target": "ec3301a533e9413c83b641c017f17539",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "806cfe42b523435980283312a8028543",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "806cfe42b523435980283312a8028543",
+        "target": "e401025c86894ab1a1d650393758cf7b",
+        "type": "CONTRADICTS"
+      },
+      {
+        "source": "806cfe42b523435980283312a8028543",
+        "target": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+        "type": "SUPPORTS"
+      },
+      {
+        "source": "806cfe42b523435980283312a8028543",
+        "target": "e401025c86894ab1a1d650393758cf7b",
+        "type": "SUPERSEDES"
+      },
+      {
+        "source": "ent_31f2385ba9cc",
+        "target": "ent_9f9d51bc70ef",
+        "type": "RELATED_TO"
+      },
+      {
+        "source": "ent_31f2385ba9cc",
+        "target": "ent_e8a48653851e",
+        "type": "RELATED_TO"
+      },
+      {
+        "source": "ent_31f2385ba9cc",
+        "target": "ent_6384e2b2184b",
+        "type": "RELATED_TO"
+      },
+      {
+        "source": "ent_31f2385ba9cc",
+        "target": "ent_84d5eaf713c9",
+        "type": "RELATED_TO"
+      },
+      {
+        "source": "planner",
+        "target": "sess_planner_1",
+        "type": "HAS_SESSION"
+      },
+      {
+        "source": "planner",
+        "target": "419a7e26d8a64bd98000955180dbd7e0",
+        "type": "WROTE"
+      },
+      {
+        "source": "planner",
+        "target": "7180497e8a0245a0a7a7a82b2e8ca71a",
+        "type": "WROTE"
+      },
+      {
+        "source": "planner",
+        "target": "e401025c86894ab1a1d650393758cf7b",
+        "type": "WROTE"
+      },
+      {
+        "source": "sess_planner_1",
+        "target": "419a7e26d8a64bd98000955180dbd7e0",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "sess_planner_1",
+        "target": "7180497e8a0245a0a7a7a82b2e8ca71a",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "sess_planner_1",
+        "target": "e401025c86894ab1a1d650393758cf7b",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "e401025c86894ab1a1d650393758cf7b",
+        "target": "aae39acf9f504a0eb21cea5a589d5f35",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "e401025c86894ab1a1d650393758cf7b",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "e401025c86894ab1a1d650393758cf7b",
+        "target": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+        "type": "CONTRADICTS"
+      },
+      {
+        "source": "e401025c86894ab1a1d650393758cf7b",
+        "target": "806cfe42b523435980283312a8028543",
+        "type": "CONTRADICTS"
+      },
+      {
+        "source": "reviewer",
+        "target": "9f7bf0c84c3b47b9ac17912d577f6ce8",
+        "type": "CALLED"
+      },
+      {
+        "source": "reviewer",
+        "target": "sess_reviewer_1",
+        "type": "HAS_SESSION"
+      },
+      {
+        "source": "reviewer",
+        "target": "8789fcbf7d4c48d4835352986310f4b2",
+        "type": "WROTE"
+      },
+      {
+        "source": "reviewer",
+        "target": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+        "type": "WROTE"
+      },
+      {
+        "source": "reviewer",
+        "target": "06e24ec53bf045e1ac1e422ab172971f",
+        "type": "PERFORMED"
+      },
+      {
+        "source": "reviewer",
+        "target": "595959fa4e124ff7b464dcabd82408f1",
+        "type": "PERFORMED"
+      },
+      {
+        "source": "9f7bf0c84c3b47b9ac17912d577f6ce8",
+        "target": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+        "type": "EVIDENCES"
+      },
+      {
+        "source": "sess_reviewer_1",
+        "target": "8789fcbf7d4c48d4835352986310f4b2",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "sess_reviewer_1",
+        "target": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+        "target": "f2e44c61937246f09e6ed60bb6ea2513",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+        "target": "806cfe42b523435980283312a8028543",
+        "type": "SUPPORTS"
+      },
+      {
+        "source": "c8ad5ad378a44b62aa97d78c2d6ddc0e",
+        "target": "e401025c86894ab1a1d650393758cf7b",
+        "type": "CONTRADICTS"
+      },
+      {
+        "source": "coder",
+        "target": "sess_coder_new",
+        "type": "HAS_SESSION"
+      },
+      {
+        "source": "coder",
+        "target": "sess_coder_old",
+        "type": "HAS_SESSION"
+      },
+      {
+        "source": "coder",
+        "target": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+        "type": "WROTE"
+      },
+      {
+        "source": "coder",
+        "target": "fe9e4fb723574e81925af8dd7708919f",
+        "type": "WROTE"
+      },
+      {
+        "source": "coder",
+        "target": "d7d932eaaf4e418081a9bd9933008981",
+        "type": "WROTE"
+      },
+      {
+        "source": "coder",
+        "target": "f67412d9b6214bf795eaae860edbfda1",
+        "type": "CALLED"
+      },
+      {
+        "source": "sess_coder_old",
+        "target": "d7d932eaaf4e418081a9bd9933008981",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "d7d932eaaf4e418081a9bd9933008981",
+        "target": "a3e857765ee149579d98f2ac1faf027b",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "d7d932eaaf4e418081a9bd9933008981",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "d7d932eaaf4e418081a9bd9933008981",
+        "target": "fe9e4fb723574e81925af8dd7708919f",
+        "type": "CONTRADICTS"
+      },
+      {
+        "source": "f67412d9b6214bf795eaae860edbfda1",
+        "target": "fe9e4fb723574e81925af8dd7708919f",
+        "type": "EVIDENCES"
+      },
+      {
+        "source": "sess_coder_new",
+        "target": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "sess_coder_new",
+        "target": "fe9e4fb723574e81925af8dd7708919f",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "fe9e4fb723574e81925af8dd7708919f",
+        "target": "7257bef82d4b4597a0a3bab45506fc04",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "fe9e4fb723574e81925af8dd7708919f",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "fe9e4fb723574e81925af8dd7708919f",
+        "target": "d7d932eaaf4e418081a9bd9933008981",
+        "type": "CONTRADICTS"
+      },
+      {
+        "source": "fe9e4fb723574e81925af8dd7708919f",
+        "target": "d7d932eaaf4e418081a9bd9933008981",
+        "type": "SUPERSEDES"
+      },
+      {
+        "source": "7180497e8a0245a0a7a7a82b2e8ca71a",
+        "target": "6bb9c7c57ab44d0bbf2e1fb976095227",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "7180497e8a0245a0a7a7a82b2e8ca71a",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "75b7702cf90f4b5ebc25dae7094fb434",
+        "target": "a5a67fb5f3b24edb99f22355a5bf7667",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "75b7702cf90f4b5ebc25dae7094fb434",
+        "target": "ent_6384e2b2184b",
+        "type": "ABOUT"
+      },
+      {
+        "source": "75b7702cf90f4b5ebc25dae7094fb434",
+        "target": "ent_84d5eaf713c9",
+        "type": "ABOUT"
+      },
+      {
+        "source": "75b7702cf90f4b5ebc25dae7094fb434",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "ent_84d5eaf713c9",
+        "target": "ent_6384e2b2184b",
+        "type": "RELATED_TO"
+      },
+      {
+        "source": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+        "target": "e6fc854b30844ce4b42b376fcfccd1fb",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+        "target": "ent_84d5eaf713c9",
+        "type": "ABOUT"
+      },
+      {
+        "source": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+        "target": "ent_e8a48653851e",
+        "type": "ABOUT"
+      },
+      {
+        "source": "b8fcaa4a8fc0418597ca1338cbf82fd2",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "ent_e8a48653851e",
+        "target": "ent_84d5eaf713c9",
+        "type": "RELATED_TO"
+      },
+      {
+        "source": "ops",
+        "target": "sess_ops_1",
+        "type": "HAS_SESSION"
+      },
+      {
+        "source": "ops",
+        "target": "f884510fe322427889a10023fdae94bb",
+        "type": "WROTE"
+      },
+      {
+        "source": "sess_ops_1",
+        "target": "f884510fe322427889a10023fdae94bb",
+        "type": "PRODUCED"
+      },
+      {
+        "source": "f884510fe322427889a10023fdae94bb",
+        "target": "8c8873ee1ef941549bb6e26319196a31",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "f884510fe322427889a10023fdae94bb",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "b329f135f09e457a9b98896846162c7e",
+        "target": "dd37b9eff0b8469da1f922fea1fc9956",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "b329f135f09e457a9b98896846162c7e",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "419a7e26d8a64bd98000955180dbd7e0",
+        "target": "4890ac46e00c4f7b85452395b615a65f",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "419a7e26d8a64bd98000955180dbd7e0",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "8789fcbf7d4c48d4835352986310f4b2",
+        "target": "a2af151ebdf5478e9d9f607303eb9671",
+        "type": "SOURCED_FROM"
+      },
+      {
+        "source": "8789fcbf7d4c48d4835352986310f4b2",
+        "target": "ent_9f9d51bc70ef",
+        "type": "ABOUT"
+      },
+      {
+        "source": "8789fcbf7d4c48d4835352986310f4b2",
+        "target": "ent_31f2385ba9cc",
+        "type": "ABOUT"
+      },
+      {
+        "source": "595959fa4e124ff7b464dcabd82408f1",
+        "target": "e401025c86894ab1a1d650393758cf7b",
+        "type": "RESOLVES"
+      },
+      {
+        "source": "595959fa4e124ff7b464dcabd82408f1",
+        "target": "806cfe42b523435980283312a8028543",
+        "type": "RESOLVES"
+      },
+      {
+        "source": "06e24ec53bf045e1ac1e422ab172971f",
+        "target": "fe9e4fb723574e81925af8dd7708919f",
+        "type": "RESOLVES"
+      },
+      {
+        "source": "06e24ec53bf045e1ac1e422ab172971f",
+        "target": "d7d932eaaf4e418081a9bd9933008981",
+        "type": "RESOLVES"
+      }
+    ]
+  }
+}

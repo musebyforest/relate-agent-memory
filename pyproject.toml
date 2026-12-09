@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentmesh-memory"
+version = "0.1.0"
+description = "Multi-agent shared graph memory with auditable repair chains, built on Relate (Neo4j embedded graph DB)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "musebyforest contributors" }]
+requires-python = ">=3.11"
+dependencies = [
+    "relate-db>=1.6.0",
+    "fastmcp>=4.0,<5",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["agentmesh*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

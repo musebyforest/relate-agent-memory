@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1410" height="672" font-family="monospace" font-size="11">
+<rect width="1410" height="672" fill="#0d1117"/>
+<line x1="74" y1="60" x2="196" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="135.0" y="57.0" fill="#8b949e" font-size="8" text-anchor="middle">HAS_SESSION</text>
+<line x1="74" y1="60" x2="386" y2="474" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="264.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="74" y1="60" x2="386" y2="336" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="195.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="74" y1="60" x2="386" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="57.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="264" y1="60" x2="386" y2="474" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="264.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="264" y1="60" x2="386" y2="336" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="195.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="264" y1="60" x2="386" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="57.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="454" y1="60" x2="766" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="57.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="60" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="57.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="60" x2="386" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="420.0" y="80.0" fill="#8b949e" font-size="8" text-anchor="middle">CONTRADICTS</text>
+<line x1="454" y1="60" x2="386" y2="152" stroke="#30363d" stroke-width="1"/>
+<text x="420.0" y="103.0" fill="#8b949e" font-size="8" text-anchor="middle">SUPPORTS</text>
+<line x1="454" y1="60" x2="386" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="420.0" y="80.0" fill="#8b949e" font-size="8" text-anchor="middle">SUPERSEDES</text>
+<line x1="644" y1="60" x2="576" y2="244" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="149.0" fill="#8b949e" font-size="8" text-anchor="middle">RELATED_TO</text>
+<line x1="644" y1="60" x2="576" y2="198" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="126.0" fill="#8b949e" font-size="8" text-anchor="middle">RELATED_TO</text>
+<line x1="644" y1="60" x2="576" y2="152" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="103.0" fill="#8b949e" font-size="8" text-anchor="middle">RELATED_TO</text>
+<line x1="644" y1="60" x2="576" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="80.0" fill="#8b949e" font-size="8" text-anchor="middle">RELATED_TO</text>
+<line x1="74" y1="106" x2="196" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="135.0" y="103.0" fill="#8b949e" font-size="8" text-anchor="middle">HAS_SESSION</text>
+<line x1="74" y1="106" x2="386" y2="520" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="310.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="74" y1="106" x2="386" y2="290" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="195.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="74" y1="106" x2="386" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="103.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="264" y1="106" x2="386" y2="520" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="310.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="264" y1="106" x2="386" y2="290" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="195.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="264" y1="106" x2="386" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="103.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="454" y1="106" x2="766" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="103.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="106" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="80.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="106" x2="386" y2="152" stroke="#30363d" stroke-width="1"/>
+<text x="420.0" y="126.0" fill="#8b949e" font-size="8" text-anchor="middle">CONTRADICTS</text>
+<line x1="454" y1="106" x2="386" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="420.0" y="80.0" fill="#8b949e" font-size="8" text-anchor="middle">CONTRADICTS</text>
+<line x1="74" y1="152" x2="956" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="103.0" fill="#8b949e" font-size="8" text-anchor="middle">CALLED</text>
+<line x1="74" y1="152" x2="196" y2="152" stroke="#30363d" stroke-width="1"/>
+<text x="135.0" y="149.0" fill="#8b949e" font-size="8" text-anchor="middle">HAS_SESSION</text>
+<line x1="74" y1="152" x2="386" y2="566" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="356.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="74" y1="152" x2="386" y2="152" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="149.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="74" y1="152" x2="1146" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="126.0" fill="#8b949e" font-size="8" text-anchor="middle">PERFORMED</text>
+<line x1="74" y1="152" x2="1146" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="103.0" fill="#8b949e" font-size="8" text-anchor="middle">PERFORMED</text>
+<line x1="1024" y1="60" x2="386" y2="152" stroke="#30363d" stroke-width="1"/>
+<text x="705.0" y="103.0" fill="#8b949e" font-size="8" text-anchor="middle">EVIDENCES</text>
+<line x1="264" y1="152" x2="386" y2="566" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="356.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="264" y1="152" x2="386" y2="152" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="149.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="454" y1="152" x2="766" y2="152" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="149.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="152" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="103.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="152" x2="386" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="420.0" y="103.0" fill="#8b949e" font-size="8" text-anchor="middle">SUPPORTS</text>
+<line x1="454" y1="152" x2="386" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="420.0" y="126.0" fill="#8b949e" font-size="8" text-anchor="middle">CONTRADICTS</text>
+<line x1="74" y1="198" x2="196" y2="244" stroke="#30363d" stroke-width="1"/>
+<text x="135.0" y="218.0" fill="#8b949e" font-size="8" text-anchor="middle">HAS_SESSION</text>
+<line x1="74" y1="198" x2="196" y2="198" stroke="#30363d" stroke-width="1"/>
+<text x="135.0" y="195.0" fill="#8b949e" font-size="8" text-anchor="middle">HAS_SESSION</text>
+<line x1="74" y1="198" x2="386" y2="382" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="287.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="74" y1="198" x2="386" y2="244" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="218.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="74" y1="198" x2="386" y2="198" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="195.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="74" y1="198" x2="956" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="149.0" fill="#8b949e" font-size="8" text-anchor="middle">CALLED</text>
+<line x1="264" y1="198" x2="386" y2="198" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="195.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="454" y1="198" x2="766" y2="198" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="195.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="198" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="126.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="198" x2="386" y2="244" stroke="#30363d" stroke-width="1"/>
+<text x="420.0" y="218.0" fill="#8b949e" font-size="8" text-anchor="middle">CONTRADICTS</text>
+<line x1="1024" y1="106" x2="386" y2="244" stroke="#30363d" stroke-width="1"/>
+<text x="705.0" y="172.0" fill="#8b949e" font-size="8" text-anchor="middle">EVIDENCES</text>
+<line x1="264" y1="244" x2="386" y2="382" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="310.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="264" y1="244" x2="386" y2="244" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="241.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="454" y1="244" x2="766" y2="244" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="241.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="244" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="149.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="244" x2="386" y2="198" stroke="#30363d" stroke-width="1"/>
+<text x="420.0" y="218.0" fill="#8b949e" font-size="8" text-anchor="middle">CONTRADICTS</text>
+<line x1="454" y1="244" x2="386" y2="198" stroke="#30363d" stroke-width="1"/>
+<text x="420.0" y="218.0" fill="#8b949e" font-size="8" text-anchor="middle">SUPERSEDES</text>
+<line x1="454" y1="290" x2="766" y2="290" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="287.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="290" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="172.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="336" x2="766" y2="336" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="333.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="336" x2="576" y2="152" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="241.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="336" x2="576" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="218.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="336" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="195.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="644" y1="106" x2="576" y2="152" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="126.0" fill="#8b949e" font-size="8" text-anchor="middle">RELATED_TO</text>
+<line x1="454" y1="382" x2="766" y2="382" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="379.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="382" x2="576" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="241.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="382" x2="576" y2="198" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="287.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="382" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="218.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="644" y1="198" x2="576" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="149.0" fill="#8b949e" font-size="8" text-anchor="middle">RELATED_TO</text>
+<line x1="74" y1="244" x2="196" y2="290" stroke="#30363d" stroke-width="1"/>
+<text x="135.0" y="264.0" fill="#8b949e" font-size="8" text-anchor="middle">HAS_SESSION</text>
+<line x1="74" y1="244" x2="386" y2="428" stroke="#30363d" stroke-width="1"/>
+<text x="230.0" y="333.0" fill="#8b949e" font-size="8" text-anchor="middle">WROTE</text>
+<line x1="264" y1="290" x2="386" y2="428" stroke="#30363d" stroke-width="1"/>
+<text x="325.0" y="356.0" fill="#8b949e" font-size="8" text-anchor="middle">PRODUCED</text>
+<line x1="454" y1="428" x2="766" y2="428" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="425.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="428" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="241.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="474" x2="766" y2="474" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="471.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="474" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="264.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="520" x2="766" y2="520" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="517.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="520" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="287.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="566" x2="766" y2="566" stroke="#30363d" stroke-width="1"/>
+<text x="610.0" y="563.0" fill="#8b949e" font-size="8" text-anchor="middle">SOURCED_FROM</text>
+<line x1="454" y1="566" x2="576" y2="244" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="402.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="454" y1="566" x2="576" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="515.0" y="310.0" fill="#8b949e" font-size="8" text-anchor="middle">ABOUT</text>
+<line x1="1214" y1="60" x2="386" y2="106" stroke="#30363d" stroke-width="1"/>
+<text x="800.0" y="80.0" fill="#8b949e" font-size="8" text-anchor="middle">RESOLVES</text>
+<line x1="1214" y1="60" x2="386" y2="60" stroke="#30363d" stroke-width="1"/>
+<text x="800.0" y="57.0" fill="#8b949e" font-size="8" text-anchor="middle">RESOLVES</text>
+<line x1="1214" y1="106" x2="386" y2="244" stroke="#30363d" stroke-width="1"/>
+<text x="800.0" y="172.0" fill="#8b949e" font-size="8" text-anchor="middle">RESOLVES</text>
+<line x1="1214" y1="106" x2="386" y2="198" stroke="#30363d" stroke-width="1"/>
+<text x="800.0" y="149.0" fill="#8b949e" font-size="8" text-anchor="middle">RESOLVES</text>
+<g><rect x="6" y="47" width="68" height="26" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/><text x="40" y="64" fill="#58a6ff" text-anchor="middle">researcher</text></g>
+<g><rect x="766" y="47" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="64" fill="#f778ba" text-anchor="middle">ec3301a533e9413c83b641…</text></g>
+<g><rect x="386" y="47" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><text x="420" y="64" fill="#3fb950" text-anchor="middle">Apollo launch freeze i…</text></g>
+<g><rect x="6" y="93" width="68" height="26" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/><text x="40" y="110" fill="#58a6ff" text-anchor="middle">planner</text></g>
+<g><rect x="766" y="93" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="110" fill="#f778ba" text-anchor="middle">aae39acf9f504a0eb21cea…</text></g>
+<g><rect x="386" y="93" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 3"/><text x="420" y="110" fill="#3fb950" text-anchor="middle">Apollo launch freeze i…</text></g>
+<g><rect x="6" y="139" width="68" height="26" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/><text x="40" y="156" fill="#58a6ff" text-anchor="middle">reviewer</text></g>
+<g><rect x="956" y="47" width="68" height="26" rx="6" fill="#161b22" stroke="#ff7b72" stroke-width="1.5"/><text x="990" y="64" fill="#ff7b72" text-anchor="middle">9f7bf0c84c3b47b9ac1791…</text></g>
+<g><rect x="766" y="139" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="156" fill="#f778ba" text-anchor="middle">f2e44c61937246f09e6ed6…</text></g>
+<g><rect x="386" y="139" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><text x="420" y="156" fill="#3fb950" text-anchor="middle">Launch plan v3 confirm…</text></g>
+<g><rect x="6" y="185" width="68" height="26" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/><text x="40" y="202" fill="#58a6ff" text-anchor="middle">coder</text></g>
+<g><rect x="766" y="185" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="202" fill="#f778ba" text-anchor="middle">a3e857765ee149579d98f2…</text></g>
+<g><rect x="386" y="185" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 3"/><text x="420" y="202" fill="#3fb950" text-anchor="middle">Apollo API base URL is…</text></g>
+<g><rect x="956" y="93" width="68" height="26" rx="6" fill="#161b22" stroke="#ff7b72" stroke-width="1.5"/><text x="990" y="110" fill="#ff7b72" text-anchor="middle">f67412d9b6214bf795eaae…</text></g>
+<g><rect x="766" y="231" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="248" fill="#f778ba" text-anchor="middle">7257bef82d4b4597a0a3ba…</text></g>
+<g><rect x="386" y="231" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><text x="420" y="248" fill="#3fb950" text-anchor="middle">Apollo API base URL is…</text></g>
+<g><rect x="766" y="277" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="294" fill="#f778ba" text-anchor="middle">6bb9c7c57ab44d0bbf2e1f…</text></g>
+<g><rect x="386" y="277" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><text x="420" y="294" fill="#3fb950" text-anchor="middle">Apollo pricing has thr…</text></g>
+<g><rect x="766" y="323" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="340" fill="#f778ba" text-anchor="middle">a5a67fb5f3b24edb99f223…</text></g>
+<g><rect x="386" y="323" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><text x="420" y="340" fill="#3fb950" text-anchor="middle">Alice owns the payment…</text></g>
+<g><rect x="766" y="369" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="386" fill="#f778ba" text-anchor="middle">e6fc854b30844ce4b42b37…</text></g>
+<g><rect x="386" y="369" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><text x="420" y="386" fill="#3fb950" text-anchor="middle">Team decided to use Po…</text></g>
+<g><rect x="6" y="231" width="68" height="26" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/><text x="40" y="248" fill="#58a6ff" text-anchor="middle">ops</text></g>
+<g><rect x="766" y="415" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="432" fill="#f778ba" text-anchor="middle">8c8873ee1ef941549bb6e2…</text></g>
+<g><rect x="386" y="415" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><text x="420" y="432" fill="#3fb950" text-anchor="middle">Team prefers standup m…</text></g>
+<g><rect x="766" y="461" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="478" fill="#f778ba" text-anchor="middle">dd37b9eff0b8469da1f922…</text></g>
+<g><rect x="386" y="461" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><text x="420" y="478" fill="#3fb950" text-anchor="middle">Beta cohort onboarded …</text></g>
+<g><rect x="766" y="507" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="524" fill="#f778ba" text-anchor="middle">4890ac46e00c4f7b854523…</text></g>
+<g><rect x="386" y="507" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><text x="420" y="524" fill="#3fb950" text-anchor="middle">Apollo public launch i…</text></g>
+<g><rect x="766" y="553" width="68" height="26" rx="6" fill="#161b22" stroke="#f778ba" stroke-width="1.5"/><text x="800" y="570" fill="#f778ba" text-anchor="middle">a2af151ebdf5478e9d9f60…</text></g>
+<g><rect x="386" y="553" width="68" height="26" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><text x="420" y="570" fill="#3fb950" text-anchor="middle">Bob owns Apollo API do…</text></g>
+<g><rect x="1146" y="47" width="68" height="26" rx="6" fill="#161b22" stroke="#79c0ff" stroke-width="1.5"/><text x="1180" y="64" fill="#79c0ff" text-anchor="middle">595959fa4e124ff7b464dc…</text></g>
+<g><rect x="1146" y="93" width="68" height="26" rx="6" fill="#161b22" stroke="#79c0ff" stroke-width="1.5"/><text x="1180" y="110" fill="#79c0ff" text-anchor="middle">06e24ec53bf045e1ac1e42…</text></g>
+<g><rect x="196" y="47" width="68" height="26" rx="6" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/><text x="230" y="64" fill="#bc8cff" text-anchor="middle">sess_researcher_1</text></g>
+<g><rect x="576" y="47" width="68" height="26" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.5"/><text x="610" y="64" fill="#d29922" text-anchor="middle">Apollo</text></g>
+<g><rect x="196" y="93" width="68" height="26" rx="6" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/><text x="230" y="110" fill="#bc8cff" text-anchor="middle">sess_planner_1</text></g>
+<g><rect x="196" y="139" width="68" height="26" rx="6" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/><text x="230" y="156" fill="#bc8cff" text-anchor="middle">sess_reviewer_1</text></g>
+<g><rect x="196" y="185" width="68" height="26" rx="6" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/><text x="230" y="202" fill="#bc8cff" text-anchor="middle">sess_coder_old</text></g>
+<g><rect x="196" y="231" width="68" height="26" rx="6" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/><text x="230" y="248" fill="#bc8cff" text-anchor="middle">sess_coder_new</text></g>
+<g><rect x="576" y="93" width="68" height="26" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.5"/><text x="610" y="110" fill="#d29922" text-anchor="middle">Payments</text></g>
+<g><rect x="576" y="139" width="68" height="26" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.5"/><text x="610" y="156" fill="#d29922" text-anchor="middle">Alice</text></g>
+<g><rect x="576" y="185" width="68" height="26" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.5"/><text x="610" y="202" fill="#d29922" text-anchor="middle">Postgres</text></g>
+<g><rect x="196" y="277" width="68" height="26" rx="6" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/><text x="230" y="294" fill="#bc8cff" text-anchor="middle">sess_ops_1</text></g>
+<g><rect x="576" y="231" width="68" height="26" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.5"/><text x="610" y="248" fill="#d29922" text-anchor="middle">Bob</text></g>
+<text x="74" y="28" fill="#e6edf3" font-size="12" font-weight="bold" text-anchor="middle">Agent (5)</text>
+<text x="264" y="28" fill="#e6edf3" font-size="12" font-weight="bold" text-anchor="middle">Session (6)</text>
+<text x="454" y="28" fill="#e6edf3" font-size="12" font-weight="bold" text-anchor="middle">Memory (12)</text>
+<text x="644" y="28" fill="#e6edf3" font-size="12" font-weight="bold" text-anchor="middle">Entity (5)</text>
+<text x="834" y="28" fill="#e6edf3" font-size="12" font-weight="bold" text-anchor="middle">Source (12)</text>
+<text x="1024" y="28" fill="#e6edf3" font-size="12" font-weight="bold" text-anchor="middle">ToolCall (2)</text>
+<text x="1214" y="28" fill="#e6edf3" font-size="12" font-weight="bold" text-anchor="middle">Repair (2)</text>
+</svg>

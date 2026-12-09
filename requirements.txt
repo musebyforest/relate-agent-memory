@@ -1,0 +1,4 @@
+relate-db>=1.6.0
+fastmcp>=4.0,<5
+fastapi>=0.110
+uvicorn>=0.29

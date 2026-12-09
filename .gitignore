@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Relate store files are runtime artifacts; the seeded demo store is committed
+data/*.rl
+!data/demo.rl
