@@ -10,6 +10,11 @@ supersession chains — never silent overwrites.
 
 ![Seeded Apollo graph](assets/graph.svg)
 
+**Try it:** [live demo](https://musebyforest.github.io/relate-agent-memory/)
+(static replay of the recorded run — graph canvas + step-by-step tool calls) ·
+[demo video](assets/demo.mp4) (116s) · `python -m agentmesh.demo` for the live
+CLI flow. Web UI screenshot: [assets/screenshot.png](assets/screenshot.png).
+
 ## Use case
 
 **Problem.** When several agents (or agent sessions) share a memory, they

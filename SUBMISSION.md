@@ -74,6 +74,9 @@ agent briefing, traces full provenance (including the `Repair` node), and
 prints graph stats. `site/index.html` replays every step over a force-directed
 graph canvas.
 
-- Repo: https://github.com/musebyforest/relate-agent-memory
-- Live demo: GitHub Pages (static replay of `site/trace.json`)
-- Video: [link in Devpost submission]
+- Repo: https://github.com/musebyforest/relate-agent-memory (topic: `relate`)
+- Live demo: https://musebyforest.github.io/relate-agent-memory/ (GitHub Pages,
+  static replay of `site/trace.json` with interactive graph canvas)
+- Video (116s): `assets/demo.mp4` in the repo —
+  https://github.com/musebyforest/relate-agent-memory/blob/main/assets/demo.mp4
+- Screenshot: `assets/screenshot.png`
