@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentMesh Memory — Relate Hackathon Demo</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --border:#30363d; --fg:#e6edf3; --dim:#8b949e; --accent:#58a6ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:14px 20px; border-bottom:1px solid var(--border); }
+  header h1 { margin:0 0 4px; font-size:18px; }
+  header p { margin:0; color:var(--dim); }
+  .layout { display:grid; grid-template-columns: 1fr 420px; gap:0; height: calc(100vh - 64px); }
+  #canvasWrap { position:relative; border-right:1px solid var(--border); overflow:hidden; }
+  canvas { display:block; width:100%; height:100%; }
+  #detail { position:absolute; left:10px; top:10px; background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:10px 12px; max-width:340px; display:none; }
+  #detail h3 { margin:0 0 6px; font-size:13px; color:var(--accent); }
+  #detail pre { margin:0; font-size:11px; white-space:pre-wrap; color:var(--dim); max-height:300px; overflow:auto; }
+  #side { overflow-y:auto; padding:14px 16px; }
+  .step { border:1px solid var(--border); border-radius:8px; margin-bottom:10px; background:var(--panel); }
+  .step .head { padding:8px 12px; cursor:pointer; display:flex; justify-content:space-between; }
+  .step .head .t { font-weight:600; }
+  .step .head .tool { color:var(--accent); font-size:12px; }
+  .step .body { display:none; padding:0 12px 12px; }
+  .step.open .body { display:block; }
+  .kv { font-size:12px; color:var(--dim); margin:4px 0; }
+  .kv b { color:var(--fg); font-weight:600; }
+  pre.io { background:#0d1117; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:11px; overflow:auto; max-height:260px; white-space:pre-wrap; }
+  .controls { display:flex; gap:8px; margin-bottom:12px; align-items:center; flex-wrap:wrap; }
+  button { background:#21262d; color:var(--fg); border:1px solid var(--border); border-radius:6px; padding:6px 12px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:#1f6feb; border-color:#1f6feb; color:#fff; }
+  #mode { font-size:12px; color:var(--dim); }
+  #auditList div { border-left:3px solid var(--border); padding:6px 10px; margin-bottom:6px; background:var(--panel); border-radius:0 6px 6px 0; }
+  #auditList .high { border-left-color:#f85149; } #auditList .medium { border-left-color:#d29922; } #auditList .low { border-left-color:#3fb950; }
+  .legend span { display:inline-block; margin-right:10px; font-size:11px; color:var(--dim); }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; }
+  #jsnote { padding:20px; color:var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <h1>AgentMesh Memory</h1>
+  <p>Multi-agent shared graph memory with auditable repair chains — built on Relate (Neo4j embedded graph DB). Every fact carries provenance; contradictions are detected; repairs are non-destructive supersession chains.</p>
+</header>
+<div class="layout">
+  <div id="canvasWrap">
+    <canvas id="cv"></canvas>
+    <div id="detail"><h3 id="dtitle"></h3><pre id="dbody"></pre></div>
+    <div class="legend" style="position:absolute;right:10px;bottom:10px;background:var(--panel);padding:8px 10px;border-radius:8px;border:1px solid var(--border)">
+      <span><i class="dot" style="background:#58a6ff"></i>Agent</span>
+      <span><i class="dot" style="background:#3fb950"></i>Memory</span>
+      <span><i class="dot" style="background:#d29922"></i>Entity</span>
+      <span><i class="dot" style="background:#bc8cff"></i>Session</span>
+      <span><i class="dot" style="background:#f778ba"></i>Source</span>
+      <span><i class="dot" style="background:#ff7b72"></i>ToolCall</span>
+      <span><i class="dot" style="background:#79c0ff"></i>Repair</span>
+    </div>
+  </div>
+  <div id="side">
+    <div class="controls">
+      <button id="prev">&larr; Prev</button>
+      <button id="next">Next &rarr;</button>
+      <button id="play" class="primary">Auto-play</button>
+      <span id="mode">checking live API…</span>
+    </div>
+    <div id="steps"></div>
+    <h3 style="margin:18px 0 8px">Audit findings (live)</h3>
+    <div id="auditList"><i style="color:var(--dim)">run live server for live audit</i></div>
+  </div>
+</div>
+<noscript><div id="jsnote">This demo requires JavaScript. The graph snapshot and step replay are rendered client-side from site/trace.json. See README for the CLI demo which needs no browser.</div></noscript>
+<script>
+const COLORS = {Agent:'#58a6ff',Memory:'#3fb950',Entity:'#d29922',Session:'#bc8cff',Source:'#f778ba',ToolCall:'#ff7b72',Repair:'#79c0ff'};
+let trace = null, live = false, nodes = [], edges = [], nodeByKey = {};
+let sel = null, hover = null;
+
+async function boot() {
+  try {
+    const r = await fetch('/api/stats');
+    if (r.ok) { live = true; document.getElementById('mode').textContent = 'LIVE MODE — backed by Relate store'; loadLiveGraph(); loadAudit(); }
+  } catch(e) {}
+  if (!live) document.getElementById('mode').textContent = 'STATIC REPLAY — trace.json snapshot (start `python -m agentmesh.web` for live mode)';
+  try { trace = await (await fetch('trace.json')).json(); } catch(e) {
+    try { trace = await (await fetch('/static/trace.json')).json(); } catch(e2) { document.body.innerHTML='<pre>trace.json not found — run the demo first.</pre>'; return; }
+  }
+  buildGraph(trace.graph);
+  buildSteps(trace.steps);
+  showStep(0);
+}
+
+function buildGraph(g) {
+  nodes = g.nodes.map(n => ({...n, x:0, y:0, vx:0, vy:0}));
+  edges = g.edges;
+  nodeByKey = {}; nodes.forEach(n => nodeByKey[n.key] = n);
+  // deterministic-ish initial layout: label columns
+  const cols = {}; const order = ['Agent','Session','Memory','Entity','Source','ToolCall','Repair'];
+  nodes.forEach(n => { (cols[n.label]=cols[n.label]||[]).push(n); });
+  order.forEach((l,i) => (cols[l]||[]).forEach((n,j) => { n.x = 120 + i*180; n.y = 60 + j*70 + (i%2)*30; }));
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  function resize(){ cv.width = cv.clientWidth*devicePixelRatio; cv.height = cv.clientHeight*devicePixelRatio; }
+  resize(); addEventListener('resize', resize);
+  cv.addEventListener('click', ev => {
+    const r = cv.getBoundingClientRect(), mx=(ev.clientX-r.left)*devicePixelRatio, my=(ev.clientY-r.top)*devicePixelRatio;
+    let best=null,bd=1e9;
+    nodes.forEach(n=>{const dx=n.x*devicePixelRatio-mx,dy=n.y*devicePixelRatio-my,d=dx*dx+dy*dy;if(d<bd){bd=d;best=n;}});
+    if (best && bd < 400*devicePixelRatio*devicePixelRatio) showDetail(best); else hideDetail();
+  });
+  let t=0;
+  (function frame(){
+    t+=0.016;
+    // simple force layout
+    for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i],b=nodes[j]; let dx=b.x-a.x, dy=b.y-a.y, d2=dx*dx+dy*dy+0.01, d=Math.sqrt(d2);
+      const f=900/d2*0.02; dx/=d; dy/=d; a.vx-=dx*f; a.vy-=dy*f; b.vx+=dx*f; b.vy+=dy*f;
+    }
+    edges.forEach(e=>{const a=nodeByKey[e.source],b=nodeByKey[e.target]; if(!a||!b)return;
+      let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+0.01; const f=(d-90)*0.002;
+      dx/=d;dy/=d; a.vx+=dx*f; a.vy+=dy*f; b.vx-=dx*f; b.vy-=dy*f;});
+    nodes.forEach(n=>{ n.vx+= (n.x- (120+order.indexOf(n.label)*180))*0.0004; n.vy+=(n.y-(60+nodes.indexOf(n)*3))*0.0001;
+      n.vx*=0.85; n.vy*=0.85; n.x+=n.vx*8; n.y+=n.vy*8; });
+    draw(ctx); requestAnimationFrame(frame);
+  })();
+  function draw(ctx){
+    const w=cv.width,h=cv.height; ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle='#21262d'; ctx.lineWidth=1;
+    edges.forEach(e=>{const a=nodeByKey[e.source],b=nodeByKey[e.target]; if(!a||!b)return;
+      ctx.beginPath();ctx.moveTo(a.x*devicePixelRatio,a.y*devicePixelRatio);ctx.lineTo(b.x*devicePixelRatio,b.y*devicePixelRatio);ctx.stroke();});
+    nodes.forEach(n=>{const x=n.x*devicePixelRatio,y=n.y*devicePixelRatio,r=(n.label==='Memory'?7:6);
+      ctx.fillStyle=COLORS[n.label]||'#8b949e'; ctx.beginPath();ctx.arc(x,y,r*devicePixelRatio,0,7);ctx.fill();
+      if(n===sel||n===hover){ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();}
+      ctx.fillStyle='#8b949e'; ctx.font=(10*devicePixelRatio)+'px sans-serif'; ctx.fillText(short(n),x+10*devicePixelRatio,y+3*devicePixelRatio);});
+  }
+  cv.onmousemove = ev=>{const r=cv.getBoundingClientRect(),mx=(ev.clientX-r.left)*devicePixelRatio,my=(ev.clientY-r.top)*devicePixelRatio;
+    hover=null;nodes.forEach(n=>{if(Math.hypot(n.x*devicePixelRatio-mx,n.y*devicePixelRatio-my)<12*devicePixelRatio)hover=n;});
+    cv.style.cursor=hover?'pointer':'default';};
+}
+function short(n){const p=n.props||{};return (p.name||p.text||p.id||n.key||'').slice(0,26);}
+function showDetail(n){sel=n;const d=document.getElementById('detail');d.style.display='block';
+  document.getElementById('dtitle').textContent=n.label+': '+short(n);
+  document.getElementById('dbody').textContent=JSON.stringify(n.props,null,1).slice(0,3000);}
+function hideDetail(){sel=null;document.getElementById('detail').style.display='none';}
+
+let curStep=0, timer=null;
+function buildSteps(steps){
+  const el=document.getElementById('steps'); el.innerHTML='';
+  steps.forEach((s,i)=>{
+    const d=document.createElement('div'); d.className='step';
+    d.innerHTML=`<div class="head"><span class="t">${i+1}. ${s.title}</span><span class="tool">${s.tool}</span></div>
+      <div class="body"><div class="kv"><b>input</b></div><pre class="io">${esc(JSON.stringify(s.input,null,1))}</pre>
+      <div class="kv"><b>output</b></div><pre class="io">${esc(JSON.stringify(s.output,null,1))}</pre></div>`;
+    d.querySelector('.head').onclick=()=>{d.classList.toggle('open');showStep(i,true);};
+    el.appendChild(d);
+  });
+}
+function showStep(i, manual){
+  curStep=Math.max(0,Math.min(i,(trace?trace.steps.length-1:0)));
+  document.querySelectorAll('.step').forEach((d,j)=>{d.classList.toggle('open',j===curStep);});
+  if(!manual && timer==null) {} // autoplay handled separately
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+document.getElementById('prev').onclick=()=>showStep(curStep-1);
+document.getElementById('next').onclick=()=>showStep(curStep+1);
+document.getElementById('play').onclick=function(){
+  if(timer){clearInterval(timer);timer=null;this.textContent='Auto-play';return;}
+  this.textContent='Pause'; let i=curStep;
+  timer=setInterval(()=>{i++; if(i>=trace.steps.length){clearInterval(timer);timer=null;document.getElementById('play').textContent='Auto-play';return;} showStep(i);},1600);
+};
+
+async function loadLiveGraph(){
+  try{const g=await (await fetch('/api/graph')).json(); if(g.nodes&&g.nodes.length){nodes=g.nodes.map(n=>({...n,x:Math.random()*800,y:Math.random()*600,vx:0,vy:0}));edges=g.edges;nodeByKey={};nodes.forEach(n=>nodeByKey[n.key]=n);} }catch(e){}
+}
+async function loadAudit(){
+  try{const a=await (await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json();
+    const el=document.getElementById('auditList'); el.innerHTML='';
+    (a.issues||[]).forEach(i=>{const d=document.createElement('div');d.className=i.severity||'';
+      d.innerHTML=`<b>${i.type}</b> ${i.subject?i.subject+'/'+(i.predicate||''):''} <i style="color:var(--dim)">${i.suggested_action||''}</i>`;el.appendChild(d);});
+    if(!(a.issues||[]).length) el.innerHTML='<i style="color:var(--dim)">no issues</i>';
+  }catch(e){}
+}
+boot();
+</script>
+</body>
+</html>
