@@ -305,11 +305,13 @@ class MemoryService:
 
         # Reciprocal Rank Fusion
         all_ids = set(vec_rank) | set(graph_dist) | set(kw_score)
-        vec_order = [r["id"] for r in sorted(vec_rows, key=lambda r: -float(r["score"]))]
+        vec_order = [r["id"] for r in sorted(vec_rows, key=lambda r: (-float(r["score"]), r["id"]))]
         vec_pos = {mid: i for i, mid in enumerate(vec_order)}
-        kw_order = sorted(kw_score, key=lambda x: -kw_score[x])
+        kw_order = sorted(kw_score, key=lambda x: (-kw_score[x], -vec_score.get(x, 0.0), x))
         kw_pos = {mid: i for i, mid in enumerate(kw_order)}
-        graph_order = sorted(graph_dist, key=lambda x: (graph_dist[x], x))
+        # graph signal: nearer first; among equals, more vector-similar first
+        # (content-based ordering keeps fusion stable across random memory ids)
+        graph_order = sorted(graph_dist, key=lambda x: (graph_dist[x], -vec_score.get(x, 0.0), x))
         graph_pos = {mid: i for i, mid in enumerate(graph_order)}
 
         scored = []
@@ -319,7 +321,8 @@ class MemoryService:
             s_kw = 1.0 / (RRF_K + kw_pos[mid]) if mid in kw_pos else 0.0
             fused_score = s_vec + s_graph + s_kw
             scored.append((mid, fused_score, s_vec, s_graph, s_kw))
-        scored.sort(key=lambda t: -t[1])
+        # deterministic tie-break: fused score, then raw vector similarity, then id
+        scored.sort(key=lambda t: (-t[1], -vec_score.get(t[0], 0.0), t[0]))
 
         # fetch details + provenance for top candidates
         top_ids = [t[0] for t in scored[: max(top_k * 3, top_k)]]
